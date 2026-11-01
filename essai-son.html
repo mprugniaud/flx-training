@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Essai des sons</title>
+<style>
+  :root { --fond: #f6f1e7; --carte: #fff; --texte: #17213a; --doux: #5d6579; --accent: #c4462c; --bord: #ddd5c6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #17181c; --carte: #24262c; --texte: #f1efe9; --doux: #a7abb5; --accent: #ef7a5c; --bord: #3a3d45; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--fond); color: var(--texte); font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 4px 0 8px; }
+  p { margin: 0 0 12px; }
+  .doux { color: var(--doux); font-size: 14px; }
+  .essai { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .essai h2 { font-size: 16px; margin: 0 0 2px; }
+  button { font: inherit; min-height: 44px; border-radius: 8px; cursor: pointer; }
+  .jouer { width: 100%; margin: 10px 0; background: var(--accent); color: #fff; border: 0; font-weight: 600; }
+  .jouer:disabled { opacity: .55; }
+  .avis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .avis button { background: transparent; color: var(--texte); border: 1px solid var(--bord); font-size: 14px; }
+  .avis button[aria-pressed="true"] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+  #copier { width: 100%; background: var(--texte); color: var(--fond); border: 0; font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; color: var(--doux); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Essai des sons</h1>
+  <p>Lance ta musique, reviens ici dans Chrome, puis fais les essais dans l'ordre. Écran allumé, volume audible.</p>
+  <p class="doux">Après chaque son, note ce qu'a fait la musique. Si elle s'est coupée, relance-la avant l'essai suivant. Rien n'est envoyé : tu copieras le résultat à la fin.</p>
+  <div id="essais"></div>
+  <button id="copier">Copier le résultat</button>
+  <pre id="resultat"></pre>
+</main>
+
+<script>
+/* Sons synthétiques, pour ne publier aucun extrait sous droits : seule la durée compte ici. */
+function wav(secondes) {
+  const taux = 22050, n = Math.floor(secondes * taux);
+  const buf = new ArrayBuffer(44 + n * 2), d = new DataView(buf);
+  const texte = (o, s) => { for (let i = 0; i < s.length; i++) d.setUint8(o + i, s.charCodeAt(i)); };
+  texte(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); texte(8, "WAVEfmt ");
+  d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, taux, true); d.setUint32(28, taux * 2, true);
+  d.setUint16(32, 2, true); d.setUint16(34, 16, true);
+  texte(36, "data"); d.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const t = i / taux;
+    const bip = (t % 0.5) < 0.25 ? 1 : 0;   // bip toutes les 0,5 s : on entend bien tout le passage
+    const fondu = Math.min(1, (secondes - t) / 0.05);
+    d.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 880 * t) * 0.4 * bip * fondu * 32767, true);
+  }
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+
+const elements = {};
+function jouerFichier(secondes) {
+  if (!elements[secondes]) elements[secondes] = new Audio(wav(secondes));
+  const a = elements[secondes];
+  a.currentTime = 0;
+  return a.play();
+}
+
+let contexte = null;
+function ouvrirContexte() {
+  if (!contexte) contexte = new (window.AudioContext || window.webkitAudioContext)();
+  return contexte.resume();
+}
+function bipContexte() {
+  const o = contexte.createOscillator(), g = contexte.createGain(), t = contexte.currentTime;
+  o.frequency.value = 880;
+  g.gain.setValueAtTime(0.4, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+  o.connect(g).connect(contexte.destination);
+  o.start(t); o.stop(t + 0.3);
+}
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Dans cet ordre : un AudioContext ouvert reste ouvert, il fausserait les essais suivants. */
+const ESSAIS = [
+  { id: "court", titre: "1. Fichier de 2,6 s", detail: "Comme « Un nouveau challenger ».", jouer: () => jouerFichier(2.6) },
+  { id: "moyen", titre: "2. Fichier de 4,5 s", detail: "Le plus long de tes extraits.", jouer: () => jouerFichier(4.5) },
+  { id: "differe", titre: "3. Fichier de 4,5 s, 5 s après le geste", detail: "Comme le « GO » en fin de récup : touche, puis attends sans toucher.",
+    jouer: () => attendre(5000).then(() => jouerFichier(4.5)) },
+  { id: "long", titre: "4. Fichier de 8 s", detail: "Essai témoin : un son long devrait couper la musique.", jouer: () => jouerFichier(8) },
+  { id: "muet", titre: "5. Lecteur audio de l'app, sans aucun son", detail: "Tu n'entendras rien. C'est ce que l'app prépare au début de chaque séance.", jouer: () => ouvrirContexte() },
+  { id: "bip", titre: "6. Bip de l'app, comme aujourd'hui", detail: "Le chemin actuel des sons et des bips.", jouer: () => ouvrirContexte().then(bipContexte) }
+];
+const AVIS = ["Continue", "Baisse", "Coupée"];
+const notes = {}, erreurs = {};
+
+function resultat() {
+  const lignes = ESSAIS.map((e) => e.titre + " : " + (erreurs[e.id] ? "ERREUR " + erreurs[e.id] : (notes[e.id] || "pas noté")));
+  lignes.push(navigator.userAgent);
+  return lignes.join("\n");
+}
+const $resultat = document.getElementById("resultat");
+
+document.getElementById("essais").innerHTML = ESSAIS.map((e) => `
+  <section class="essai" data-id="${e.id}">
+    <h2>${e.titre}</h2>
+    <p class="doux" style="margin:0">${e.detail}</p>
+    <button class="jouer">Lancer</button>
+    <div class="avis">${AVIS.map((a) => `<button aria-pressed="false" data-avis="${a}">${a}</button>`).join("")}</div>
+  </section>`).join("");
+
+document.getElementById("essais").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const carte = b.closest(".essai"), id = carte.dataset.id;
+  if (b.dataset.avis) {
+    notes[id] = b.dataset.avis;
+    carte.querySelectorAll("[data-avis]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $resultat.textContent = resultat();
+    return;
+  }
+  const essai = ESSAIS.find((e) => e.id === id);
+  b.disabled = true;
+  b.textContent = "En cours…";
+  delete erreurs[id];
+  try { await essai.jouer(); b.textContent = "Relancer"; }
+  catch (err) { erreurs[id] = err.name; b.textContent = "Erreur : " + err.name; }
+  b.disabled = false;
+  $resultat.textContent = resultat();
+});
+
+document.getElementById("copier").addEventListener("click", async (ev) => {
+  const texte = resultat();
+  $resultat.textContent = texte;
+  try { await navigator.clipboard.writeText(texte); ev.target.textContent = "Copié"; }
+  catch (err) { ev.target.textContent = "Copie impossible : recopie le texte ci-dessous"; }
+});
+</script>
+</body>
+</html>

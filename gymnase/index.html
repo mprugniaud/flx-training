@@ -165,40 +165,46 @@
   .point svg { width: 22px; height: 22px; }
   .point b { display: block; font-size: 16px; line-height: 1.3; }
   .point div span { display: block; margin-top: 2px; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
-  .atouts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .atouts li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 99px; background: var(--acc2); color: var(--sur-acc2); font-size: 14px; font-weight: 600; }
-  .atouts svg { width: 16px; height: 16px; flex: none; }
   .tel { width: 280px; margin: 0 auto; border-radius: 40px; background: #0d0f14; padding: 10px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
   .tel img { display: block; width: 100%; height: auto; border-radius: 31px; }
+  .tel-bloc { width: 280px; margin: 0 auto; }
+  /* « Sans réseau » : une étiquette accrochée sous la capture, à cheval sur le bord du téléphone. */
+  .hors-ligne { position: relative; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; margin: -22px auto 0; padding: 9px 16px 9px 12px; border-radius: 14px; background: var(--acc2); color: var(--sur-acc2); font-size: 13px; line-height: 1.3; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+  .hors-ligne svg { width: 22px; height: 22px; flex: none; }
+  .hors-ligne b { display: block; font-size: 14.5px; }
 
   /* ---------- Félix ---------- */
   .felix .duo { display: grid; gap: 28px; }
   .felix .duo p { margin: 0 0 12px; }
+  .portrait { display: grid; gap: 14px; justify-items: center; }
+  .portrait .photo { width: 100%; }
   .felix .duo .accroche { font-weight: 700; font-size: 17px; }
   .felix h2.t { margin-bottom: 12px; }
   .photo { aspect-ratio: 4 / 5; border-radius: 16px; display: grid; place-items: center; text-align: center; color: var(--doux); font-weight: 600; font-size: 14px;
     background: repeating-linear-gradient(135deg, var(--carte) 0 14px, color-mix(in srgb, var(--carte) 70%, var(--fond)) 14px 28px); border: 1px solid var(--trait); }
   [data-da="gymnase"] .photo { border-radius: 8px; }
-  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; }
   .chiffres b { display: block; font: 900 clamp(21px, 5.6vw, 40px)/1 Archivo; font-stretch: 62%; word-spacing: .12em; color: var(--acc); }
   [data-da="gymnase"] .chiffres b { font: 400 34px/1.1 "Permanent Marker"; }
   .chiffres span { font-size: 13.5px; color: var(--doux); }
-  /* Parcours : une plaque par club, puis la formation en une bande (pas un CV en deux colonnes). */
+  /* Parcours : une piste d'athlé, un couloir par club (mêmes lignes blanches que le visuel d'accueil) ;
+     la formation en trois colonnes sans carte. Les versions « cartes » faisaient CV. */
   .parcours { margin-top: 36px; }
   .parcours .kicker { margin-bottom: 14px; }
-  .clubs { display: grid; gap: 12px; }
-  .club { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 18px 18px 20px; }
-  [data-da="gymnase"] .club, [data-da="gymnase"] .formation { border: 2px solid var(--acc2); border-radius: 8px; }
-  .club .niveau { display: inline-block; font: 800 11px Archivo; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--carte)); }
-  .club h3 { font-size: 24px; margin: 12px 0 6px; }
-  .club p { margin: 0; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+  .piste { display: grid; background: var(--acc); color: var(--sur-acc); border-radius: 16px; overflow: hidden; }
+  [data-da="gymnase"] .piste { border-radius: 8px; }
+  .couloir { padding: 16px 20px 20px; border-top: 3px solid rgba(255,255,255,.9); }
+  .couloir:first-child { border-top: 0; }
+  .couloir .n { display: block; font: 900 20px/1 Archivo; font-stretch: 62%; opacity: .85; }
+  .couloir h3 { font-size: 34px; margin: 10px 0 10px; }
+  .couloir b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .couloir span { display: block; font-size: 14.5px; line-height: 1.45; }
   .aussi { margin: 14px 0 0; color: var(--doux); font-size: 15px; }
-  .formation { margin-top: 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
-  .formation h3 { font-size: 26px; }
-  .diplomes { display: grid; gap: 12px; }
-  .diplomes b { display: block; }
+  .parcours .formation-titre { margin-top: 30px; }
+  .diplomes { display: grid; gap: 14px; }
+  .diplomes > div { border-top: 2px solid var(--encre); padding-top: 10px; }
+  .diplomes b { display: block; font-size: 17px; }
   .diplomes span { display: block; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
-  .formation p { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 15px; }
 
   /* ---------- FAQ ---------- */
   .faq { padding-bottom: 44px; }
@@ -233,7 +239,6 @@
   footer.pied .bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
   /* ---------- ordinateur ---------- */
-  @media (min-width: 560px) { .clubs { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) {
     section { padding: 44px 0; }
     nav .lien { display: inline; }
@@ -247,8 +252,9 @@
     .app .bloc { grid-template-columns: 1fr 280px; gap: 48px; }
     .points { grid-template-columns: 1fr 1fr; }
     .felix .duo { grid-template-columns: .8fr 1.2fr; align-items: start; gap: 56px; }
-    .clubs { grid-template-columns: repeat(4, 1fr); }
-    .formation { grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+    .piste { grid-template-columns: repeat(4, 1fr); }
+    .couloir { border-top: 0; border-left: 3px solid rgba(255,255,255,.9); }
+    .couloir:first-child { border-left: 0; }
     .diplomes { grid-template-columns: 1.6fr 1fr 1fr; gap: 24px; }
     .contact { padding: 64px 0; }
     .contact .bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
@@ -408,16 +414,21 @@
           <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>Fatigue musculaire</b><span>Estimée muscle par muscle, pour doser tes prochaines séances.</span></div></div>
           <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Retours et ajustements</b><span>Je reçois tes retours après chaque séance et j'ajuste ton programme.</span></div></div>
         </div>
-        <ul class="atouts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ça marche sans réseau : séances et vidéos sont téléchargées</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pas de compte à créer : je t'envoie ton lien</li></ul>
       </div>
-      <div class="tel"><img src="../img/app-seance.jpg" width="693" height="1499" alt="Écran de séance de l'app FLX Training : High Pull + Clean, une série cochée et le chrono de récupération"></div>
+      <div class="tel-bloc">
+        <div class="tel"><img src="../img/app-seance.jpg" width="693" height="1499" alt="Écran de séance de l'app FLX Training : High Pull + Clean, une série cochée et le chrono de récupération"></div>
+        <p class="hors-ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01M4 4l16 16"/></svg><span><b>Marche même sans réseau</b>séances et vidéos téléchargées</span></p>
+      </div>
     </div>
   </section>
 
   <section class="felix" id="felix">
     <div class="bloc">
       <div class="duo">
-        <div class="photo">Photo de Félix<br>en séance</div>
+        <div class="portrait">
+          <div class="photo">Photo de Félix<br>en séance</div>
+          <a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Suis-moi sur Instagram</a>
+        </div>
         <div>
           <h2 class="t">Qui suis-je ?</h2>
           <p class="accroche">Moi, c'est Félix, préparateur physique spécialisé dans l'optimisation de la performance sportive et la réathlétisation.</p>
@@ -430,29 +441,24 @@
             <div><b>4 clubs</b><span>expériences d'encadrement sportif</span></div>
             <div><b>Depuis 2019</b><span>dans l'encadrement sportif</span></div>
           </div>
-          <a class="btn secondaire" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Suis-moi sur Instagram · @flx.training</a>
         </div>
       </div>
       <div class="parcours">
         <div class="kicker">Sur le terrain</div>
-        <div class="clubs">
-          <div class="club"><span class="niveau">Nationale 2</span><h3 class="t">Lagny Handball</h3><p>Préparateur physique</p></div>
-          <div class="club"><span class="niveau">U18 Championnat de France</span><h3 class="t">Tremblay Handball</h3><p>Préparateur physique</p></div>
-          <div class="club"><span class="niveau">N3 · U20 · U19</span><h3 class="t">Atlantique Rezé Handball</h3><p>Préparateur physique des N3 masculins, U20 féminines et U19 masculins</p></div>
-          <div class="club"><span class="niveau">2019 – 2024</span><h3 class="t">AS Saint-Mandé Handball</h3><p>Entraîneur de différentes catégories jeunes</p></div>
+        <div class="piste">
+          <div class="couloir"><span class="n" aria-hidden="true">1</span><h3 class="t">Lagny</h3><b>Lagny Handball</b><span>Préparateur physique</span><span>Nationale 2</span></div>
+          <div class="couloir"><span class="n" aria-hidden="true">2</span><h3 class="t">Tremblay</h3><b>Tremblay Handball</b><span>Préparateur physique</span><span>U18 Championnat de France</span></div>
+          <div class="couloir"><span class="n" aria-hidden="true">3</span><h3 class="t">Rezé</h3><b>Atlantique Rezé Handball</b><span>Préparateur physique</span><span>N3 masculins, U20 féminines, U19 masculins</span></div>
+          <div class="couloir"><span class="n" aria-hidden="true">4</span><h3 class="t">Saint-Mandé</h3><b>AS Saint-Mandé Handball</b><span>Entraîneur, de 2019 à 2024</span><span>Différentes catégories jeunes</span></div>
         </div>
         <p class="aussi">Et aussi : l'accompagnement individuel de sportifs de différents niveaux, et mon expérience de joueur de handball en Nationale 3.</p>
-        <div class="formation">
-          <h3 class="t">Ma formation</h3>
-          <div>
-            <div class="diplomes">
-              <div><b>Master STAPS EOPS</b><span>Entraînement et optimisation de la performance sportive, Université de Nantes</span></div>
-              <div><b>Licence STAPS</b><span>Entraînement sportif</span></div>
-              <div><b>Licence STAPS</b><span>Éducation et motricité</span></div>
-            </div>
-            <p>Une approche scientifique : mes travaux de recherche universitaires portent sur le développement de la force, de l'explosivité et de la puissance musculaire.</p>
-          </div>
+        <div class="kicker formation-titre">Ma formation</div>
+        <div class="diplomes">
+          <div><b>Master STAPS EOPS</b><span>Entraînement et optimisation de la performance sportive, Université de Nantes</span></div>
+          <div><b>Licence STAPS</b><span>Entraînement sportif</span></div>
+          <div><b>Licence STAPS</b><span>Éducation et motricité</span></div>
         </div>
+        <p class="aussi">Une approche scientifique : mes travaux de recherche universitaires portent sur le développement de la force, de l'explosivité et de la puissance musculaire.</p>
       </div>
     </div>
   </section>

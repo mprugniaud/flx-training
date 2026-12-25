@@ -157,9 +157,17 @@
   /* ---------- app ---------- */
   .app .bloc { display: grid; gap: 32px; align-items: center; }
   .app .sous { margin-bottom: 0; }
-  .points { display: grid; gap: 16px; margin: 24px 0 8px; }
-  .points b { display: block; font-size: 17px; }
-  .points span { color: var(--doux); }
+  /* Fonctions de l'app : des tuiles avec icône (la liste de texte sur deux colonnes était plate). */
+  .points { display: grid; gap: 10px; margin: 22px 0 16px; }
+  .point { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 14px 16px; }
+  [data-da="gymnase"] .point { border-radius: 8px; }
+  .point .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--carte)); }
+  .point svg { width: 22px; height: 22px; }
+  .point b { display: block; font-size: 16px; line-height: 1.3; }
+  .point div span { display: block; margin-top: 2px; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+  .atouts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .atouts li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 99px; background: var(--acc2); color: var(--sur-acc2); font-size: 14px; font-weight: 600; }
+  .atouts svg { width: 16px; height: 16px; flex: none; }
   .tel { width: 280px; margin: 0 auto; border-radius: 40px; background: #0d0f14; padding: 10px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
   .tel img { display: block; width: 100%; height: auto; border-radius: 31px; }
 
@@ -175,15 +183,22 @@
   .chiffres b { display: block; font: 900 clamp(21px, 5.6vw, 40px)/1 Archivo; font-stretch: 62%; word-spacing: .12em; color: var(--acc); }
   [data-da="gymnase"] .chiffres b { font: 400 34px/1.1 "Permanent Marker"; }
   .chiffres span { font-size: 13.5px; color: var(--doux); }
-  /* Parcours : deux cartes (terrain, formation), des lignes courtes plutôt qu'un CV. */
-  .parcours { display: grid; gap: 18px; margin-top: 32px; }
-  .parcours > div { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; }
-  [data-da="gymnase"] .parcours > div { border: 2px solid var(--acc2); border-radius: 8px; }
-  .parcours h3 { font-size: 26px; margin-bottom: 6px; }
-  .parcours .ligne { padding: 10px 0; border-bottom: 1px solid var(--trait); }
-  .parcours .ligne:last-child { border-bottom: 0; padding-bottom: 0; }
-  .parcours .ligne b { display: block; }
-  .parcours .ligne span { color: var(--doux); font-size: 15px; }
+  /* Parcours : une plaque par club, puis la formation en une bande (pas un CV en deux colonnes). */
+  .parcours { margin-top: 36px; }
+  .parcours .kicker { margin-bottom: 14px; }
+  .clubs { display: grid; gap: 12px; }
+  .club { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 18px 18px 20px; }
+  [data-da="gymnase"] .club, [data-da="gymnase"] .formation { border: 2px solid var(--acc2); border-radius: 8px; }
+  .club .niveau { display: inline-block; font: 800 11px Archivo; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--carte)); }
+  .club h3 { font-size: 24px; margin: 12px 0 6px; }
+  .club p { margin: 0; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+  .aussi { margin: 14px 0 0; color: var(--doux); font-size: 15px; }
+  .formation { margin-top: 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
+  .formation h3 { font-size: 26px; }
+  .diplomes { display: grid; gap: 12px; }
+  .diplomes b { display: block; }
+  .diplomes span { display: block; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+  .formation p { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 15px; }
 
   /* ---------- FAQ ---------- */
   .faq { padding-bottom: 44px; }
@@ -218,6 +233,7 @@
   footer.pied .bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
   /* ---------- ordinateur ---------- */
+  @media (min-width: 560px) { .clubs { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) {
     section { padding: 44px 0; }
     nav .lien { display: inline; }
@@ -229,9 +245,11 @@
     .etapes { grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .etape { grid-template-columns: 1fr; }
     .app .bloc { grid-template-columns: 1fr 280px; gap: 48px; }
-    .points { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+    .points { grid-template-columns: 1fr 1fr; }
     .felix .duo { grid-template-columns: .8fr 1.2fr; align-items: start; gap: 56px; }
-    .parcours { grid-template-columns: 1.4fr 1fr; }
+    .clubs { grid-template-columns: repeat(4, 1fr); }
+    .formation { grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+    .diplomes { grid-template-columns: 1.6fr 1fr 1fr; gap: 24px; }
     .contact { padding: 64px 0; }
     .contact .bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
     .faq .bloc { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
@@ -381,18 +399,18 @@
         <h2 class="t">Ton coach dans ta poche</h2>
         <p class="sous">L'application FLX Training est incluse dans toutes les formules.</p>
         <div class="points">
-          <div><b>Tes séances détaillées.</b><span>Séries, répétitions, charges : tu suis ta séance pas à pas et tu coches.</span></div>
-          <div><b>Vidéos et consignes techniques.</b><span>Pour chaque exercice, de quoi faire le bon geste, même seul.</span></div>
-          <div><b>Chrono de récupération.</b><span>Ton temps de repos est décompté entre chaque série.</span></div>
-          <div><b>Historique des charges et des performances.</b><span>Tu retrouves ce que tu as fait la dernière fois sur chaque exercice.</span></div>
-          <div><b>Suivi de ta progression.</b><span>Séance après séance, tu vois le chemin parcouru.</span></div>
-          <div><b>RPE et charge d'entraînement.</b><span>Tu notes ton ressenti après chaque séance et chaque match ; l'app calcule ta charge et prévient avant la surcharge.</span></div>
-          <div><b>Estimation de la fatigue musculaire.</b><span>Muscle par muscle, pour doser tes prochaines séances.</span></div>
-          <div><b>Retours de séance et ajustements.</b><span>Je reçois tes retours après chaque séance et j'ajuste ton programme.</span></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2 2.1-2.2M3.5 18l1.2 1.2 2.1-2.2"/></svg></span><div><b>Tes séances détaillées</b><span>Séries, reps, charges : tu suis pas à pas et tu coches.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><b>Vidéos et consignes techniques</b><span>Le bon geste sur chaque exercice, même seul.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg></span><div><b>Chrono de récupération</b><span>Ton repos est décompté entre chaque série.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></svg></span><div><b>Historique de tes charges</b><span>Ce que tu as fait la dernière fois, sur chaque exercice.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>Suivi de ta progression</b><span>Séance après séance, tu vois le chemin parcouru.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V10"/></svg></span><div><b>RPE et charge d'entraînement</b><span>Tu notes ton ressenti, l'app calcule ta charge et prévient avant la surcharge.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>Fatigue musculaire</b><span>Estimée muscle par muscle, pour doser tes prochaines séances.</span></div></div>
+          <div class="point"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Retours et ajustements</b><span>Je reçois tes retours après chaque séance et j'ajuste ton programme.</span></div></div>
         </div>
-        <p class="mention">Ça marche aussi sans réseau : séances et vidéos sont téléchargées. Pas de compte à créer : je t'envoie ton lien, tu l'ajoutes à ton écran d'accueil.</p>
+        <ul class="atouts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ça marche sans réseau : séances et vidéos sont téléchargées</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pas de compte à créer : je t'envoie ton lien</li></ul>
       </div>
-      <div class="tel"><img src="../img/app-seance.jpg" width="780" height="1688" alt="Écran de séance de l'app FLX Training : High Pull + Clean, séries cochées et chrono de récupération"></div>
+      <div class="tel"><img src="../img/app-seance.jpg" width="693" height="1499" alt="Écran de séance de l'app FLX Training : High Pull + Clean, une série cochée et le chrono de récupération"></div>
     </div>
   </section>
 
@@ -416,20 +434,24 @@
         </div>
       </div>
       <div class="parcours">
-        <div>
-          <h3 class="t">Sur le terrain</h3>
-          <div class="ligne"><b>Lagny Handball</b><span>Préparateur physique en Nationale 2</span></div>
-          <div class="ligne"><b>Tremblay Handball</b><span>Préparateur physique des U18 Championnat de France</span></div>
-          <div class="ligne"><b>Atlantique Rezé Handball</b><span>Préparateur physique des N3 masculins, U20 féminines et U19 masculins</span></div>
-          <div class="ligne"><b>AS Saint-Mandé Handball</b><span>Entraîneur de différentes catégories jeunes, de 2019 à 2024</span></div>
-          <div class="ligne"><b>Et aussi</b><span>Accompagnement individuel de sportifs de différents niveaux · joueur de handball en Nationale 3</span></div>
+        <div class="kicker">Sur le terrain</div>
+        <div class="clubs">
+          <div class="club"><span class="niveau">Nationale 2</span><h3 class="t">Lagny Handball</h3><p>Préparateur physique</p></div>
+          <div class="club"><span class="niveau">U18 Championnat de France</span><h3 class="t">Tremblay Handball</h3><p>Préparateur physique</p></div>
+          <div class="club"><span class="niveau">N3 · U20 · U19</span><h3 class="t">Atlantique Rezé Handball</h3><p>Préparateur physique des N3 masculins, U20 féminines et U19 masculins</p></div>
+          <div class="club"><span class="niveau">2019 – 2024</span><h3 class="t">AS Saint-Mandé Handball</h3><p>Entraîneur de différentes catégories jeunes</p></div>
         </div>
-        <div>
+        <p class="aussi">Et aussi : l'accompagnement individuel de sportifs de différents niveaux, et mon expérience de joueur de handball en Nationale 3.</p>
+        <div class="formation">
           <h3 class="t">Ma formation</h3>
-          <div class="ligne"><b>Master STAPS EOPS</b><span>Entraînement et optimisation de la performance sportive, Université de Nantes</span></div>
-          <div class="ligne"><b>Licence STAPS Entraînement sportif</b></div>
-          <div class="ligne"><b>Licence STAPS Éducation et motricité</b></div>
-          <div class="ligne"><b>Une approche scientifique</b><span>Travaux de recherche universitaires sur le développement de la force, de l'explosivité et de la puissance musculaire</span></div>
+          <div>
+            <div class="diplomes">
+              <div><b>Master STAPS EOPS</b><span>Entraînement et optimisation de la performance sportive, Université de Nantes</span></div>
+              <div><b>Licence STAPS</b><span>Entraînement sportif</span></div>
+              <div><b>Licence STAPS</b><span>Éducation et motricité</span></div>
+            </div>
+            <p>Une approche scientifique : mes travaux de recherche universitaires portent sur le développement de la force, de l'explosivité et de la puissance musculaire.</p>
+          </div>
         </div>
       </div>
     </div>

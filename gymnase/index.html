@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FLX Training — Prépa physique</title>
-<meta name="description" content="Performance et réathlétisation : Félix, préparateur physique, t'entraîne comme un athlète. Programme dans l'app, suivi de ta charge, coaching en salle en région parisienne.">
+<meta name="description" content="Performance sportive, réathlétisation, remise en forme : moi, c'est Félix, préparateur physique. Un programme et un suivi personnalisés dans l'app FLX Training, des séances en présentiel en région parisienne.">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-gymnase-32.png">
 <link rel="apple-touch-icon" href="../img/favicon-gymnase-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,10 +13,12 @@
 <style>
   /*
    * Maquette de la landing FLX Training, deux directions artistiques sur le même texte :
-   *   - « couloirs » : piste d'athlé, ocre + bleu nuit, titres condensés ;
+   *   - « couloirs » : piste d'athlé, ocre + bleu nuit, titres condensés (direction retenue) ;
    *   - « gymnase »  : sol de gymnase (parquet vertical + arcs), titres au marqueur.
-   * Le texte vient du document de wording (25/10/2026). Ce fichier est la SOURCE : la direction est
-   * fixée par <body data-da>, et tools/build_landing.py en tire site/couloirs/ et site/gymnase/.
+   * Le texte vient du document de wording (25/10/2026), revu d'après les retours de Félix
+   * (mails des 20 et 21/12/2026 : forme, puis offres, méthode, parcours, ordre des sections).
+   * Ce fichier est la SOURCE : la direction est fixée par <body data-da>, et
+   * tools/build_landing.py en tire site/couloirs/ et site/gymnase/.
    */
   :root, [data-da="couloirs"] {
     --fond: #f4efe7; --encre: #17213a; --doux: #5b6275; --carte: #fff; --trait: rgba(23,33,58,.14);
@@ -32,21 +34,25 @@
   body { margin: 0; background: var(--fond); color: var(--encre); font: 400 16px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .bloc { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 56px 0; }
+  /* Sections resserrées (retour de Félix : navigation plus fluide). L'en-tête est collant : on décale les ancres. */
+  section { padding: 32px 0; }
+  section[id] { scroll-margin-top: 62px; }
 
   /* ---------- typo des titres, selon la direction ---------- */
   .t { margin: 0; letter-spacing: -.01em; }
-  [data-da="couloirs"] .t { font-family: Archivo; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .92; }
+  /* Police condensée : sans espace en plus, les mots des titres paraissent collés (retour de Félix). */
+  [data-da="couloirs"] .t { font-family: Archivo; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .95; letter-spacing: .01em; word-spacing: .16em; }
   [data-da="gymnase"] .t { font-family: "Permanent Marker", cursive; font-weight: 400; line-height: 1.05; }
   [data-da="gymnase"] h1.t { transform: rotate(-2deg); transform-origin: left; }
   h1.t { font-size: clamp(44px, 9vw, 84px); }
   h1.titre-hero { font-size: clamp(36px, 8vw, 64px); }
+  [data-da="couloirs"] h1.titre-hero { line-height: .92; }
   h1.titre-hero .gros { font-size: 1.45em; }
   h2.t { font-size: clamp(28px, 6vw, 52px); overflow-wrap: break-word; margin-bottom: 8px; }
   [data-da="couloirs"] h1.t, [data-da="couloirs"] h2.t { color: var(--acc); }
   .surligne { background: linear-gradient(transparent 60%, var(--hl) 60% 88%, transparent 88%); }
   [data-da="couloirs"] .surligne { background: none; }
-  .sous { color: var(--doux); max-width: 560px; margin: 0 0 24px; font-size: 17px; }
+  .sous { color: var(--doux); max-width: 620px; margin: 0 0 24px; font-size: 17px; }
   .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; color: var(--acc2); }
   .main { font-family: "Caveat Brush", cursive; color: var(--acc); }
   [data-da="couloirs"] .main { display: none; }
@@ -55,11 +61,21 @@
 
   /* ---------- boutons ---------- */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 22px; border-radius: 12px; border: 0;
-    background: var(--acc); color: var(--sur-acc); font: 800 16px Archivo, sans-serif; text-decoration: none; cursor: pointer; }
+    background: var(--acc); color: var(--sur-acc); font: 800 16px Archivo, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
   .btn.secondaire { background: transparent; color: var(--encre); padding-left: 4px; padding-right: 4px; text-decoration: underline; text-underline-offset: 4px; line-height: 1.6; }
   .btn.plein { width: 100%; }
   [data-da="gymnase"] .btn { border-radius: 6px; }
   .wa { width: 20px; height: 20px; flex: none; }
+  .ruban { display: inline-block; font: 800 11px Archivo; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--acc2); color: var(--sur-acc2); }
+  /* Listes à coches (formules, offre de saison). */
+  .coches { list-style: none; padding: 0; margin: 0; }
+  .coches li { padding: 5px 0 5px 24px; position: relative; font-size: 15px; }
+  .coches li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--acc); }
+  /* Prix : le montant, le symbole et « / mois » sont trois morceaux espacés (retour de Félix). */
+  .prix { display: flex; align-items: baseline; gap: 10px; font: 900 46px/1 Archivo; }
+  [data-da="couloirs"] .prix { font-stretch: 62%; font-size: 56px; }
+  .prix .devise { font-size: .6em; }
+  .prix small { font-size: 15px; font-weight: 600; opacity: .75; font-stretch: 100%; }
 
   /* ---------- en-tête ---------- */
   header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--fond) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
@@ -76,51 +92,71 @@
   nav .btn { padding: 9px 14px; font-size: 14px; }
 
   /* ---------- héros ---------- */
-  .hero { padding-top: 28px; }
+  .hero { padding: 28px 0 20px; }
   .hero .bloc { display: grid; gap: 28px; }
-  .visuel { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 316 / 214; }
+  /* Visuel réduit pour arriver plus vite aux informations (retour de Félix). */
+  .visuel { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 316 / 214; width: 100%; max-width: 320px; margin: 0 auto; }
   [data-da="gymnase"] .visuel { border-radius: 8px; }
   .visuel svg { display: block; width: 100%; height: 100%; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+
+  /* ---------- objectifs ---------- */
+  .objectifs { display: grid; gap: 18px; }
+  .objectif { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 20px 22px; }
+  [data-da="gymnase"] .objectif { border: 2px solid var(--acc2); border-radius: 8px; }
+  .objectif h3 { font-size: 28px; margin-bottom: 6px; }
+  .objectif p { margin: 0; color: var(--doux); }
 
   /* ---------- formules ---------- */
   .formules { display: grid; gap: 18px; margin-top: 28px; }
   .offre { position: relative; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 24px 22px; display: flex; flex-direction: column; }
   [data-da="gymnase"] .offre { border: 2px solid var(--acc2); border-radius: 8px; }
   [data-da="gymnase"] .offre:nth-child(3) { border-style: dashed; border-color: var(--hl); }
-  .offre.top { background: var(--acc); color: var(--sur-acc); border: 0; }
-  .offre.top .doux, .offre.top .pourqui { color: inherit; opacity: .85; }
-  .offre .ruban { position: absolute; top: -12px; left: 22px; font: 800 11px Archivo; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--acc2); color: var(--sur-acc2); }
+  .offre.top { background: var(--acc); color: var(--sur-acc); border: 0; box-shadow: 0 24px 40px -24px rgba(23,33,58,.55); }
+  .offre.top .precision { color: inherit; opacity: .85; }
+  .offre .ruban { position: absolute; top: -12px; left: 22px; }
   [data-da="gymnase"] .offre .ruban { background: var(--hl); color: var(--encre); }
-  .offre .num { position: absolute; right: 18px; top: 4px; font: 900 64px Archivo; font-stretch: 62%; opacity: .12; }
+  /* Numéros plus lisibles (retour de Félix) : teinte d'accent au lieu d'un gris à 12 %. */
+  .offre .num { position: absolute; right: 18px; top: 8px; font: 900 56px Archivo; font-stretch: 62%; color: var(--acc); opacity: .5; }
+  .offre.top .num { color: var(--sur-acc); opacity: .55; }
   [data-da="gymnase"] .offre .num { display: none; }
   .offre .note { position: absolute; right: 14px; top: -16px; padding: 0 6px; background: var(--fond); font: 22px/1.2 "Caveat Brush"; color: var(--acc); transform: rotate(-4deg); }
   [data-da="couloirs"] .offre .note { display: none; }
-  .offre h3 { font-size: 30px; margin-bottom: 4px; }
-  .offre .pourqui { font-size: 14px; color: var(--doux); margin: 0 0 14px; min-height: 2.9em; }
-  .offre .phrase { font-weight: 700; margin: 0 0 14px; }
-  .prix { font: 900 46px/1 Archivo; letter-spacing: -.02em; margin-bottom: 4px; }
-  [data-da="couloirs"] .prix { font-stretch: 62%; font-size: 56px; }
-  .prix small { font-size: 15px; font-weight: 600; opacity: .7; letter-spacing: 0; font-stretch: 100%; }
-  .offre ul { list-style: none; padding: 0; margin: 14px 0 22px; flex: 1; }
-  .offre li { padding: 5px 0 5px 24px; position: relative; font-size: 15px; }
-  .offre li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--acc); }
-  .offre.top li::before { color: var(--sur-acc); }
+  [data-da="gymnase"] .offre.top .note { display: none; } /* le ruban occupe déjà le haut de la carte */
+  .offre h3 { font-size: 26px; margin-bottom: 10px; }
+  [data-da="couloirs"] .offre h3 { padding-right: 62px; } /* place du numéro */
+  .offre .phrase { font-weight: 700; margin: 0 0 16px; }
+  .offre .coches { margin: 16px 0 14px; }
+  .offre.top .coches li::before { color: var(--sur-acc); }
+  .offre .precision { font-size: 14px; color: var(--doux); margin: 0 0 8px; }
   .offre .btn { width: 100%; }
+  /* Le bouton reste en bas de la carte, quelle que soit la longueur de la liste. */
+  .offre .pied-offre { margin-top: auto; padding-top: 14px; }
   .offre.top .btn { background: var(--sur-acc); color: var(--acc); }
   .mention { font-size: 14px; color: var(--doux); margin-top: 16px; }
 
+  /* ---------- offre de saison (encadré à changer au fil de l'année) ---------- */
+  .saison { background: var(--acc2); color: var(--sur-acc2); border-radius: 16px; padding: 28px 22px; display: grid; gap: 24px; }
+  [data-da="gymnase"] .saison { border-radius: 8px; }
+  .saison .ruban { background: var(--acc); color: var(--sur-acc); }
+  .saison h2.t { color: inherit !important; font-size: clamp(28px, 5.4vw, 46px); margin: 12px 0 10px; }
+  .saison .sous { color: inherit; opacity: .9; margin-bottom: 18px; }
+  .saison .achat { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .saison .coches li { padding-top: 6px; padding-bottom: 6px; }
+  .saison .coches li::before { color: inherit; }
+
   /* ---------- étapes ---------- */
-  .etapes { display: grid; gap: 14px; margin-top: 28px; counter-reset: e; }
-  .etape { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; }
+  .etapes { display: grid; gap: 14px; margin-top: 24px; counter-reset: e; }
+  .etape { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; align-content: start; }
   .etape .n { font: 900 54px/1 Archivo; font-stretch: 62%; color: var(--acc); }
   [data-da="couloirs"] .etape .n { background: var(--carte); border: 2px solid var(--encre); border-radius: 6px; text-align: center; padding: 6px 0 2px; font-size: 40px; color: var(--encre); }
   [data-da="gymnase"] .etape .n { font: 400 48px/1 "Permanent Marker"; transform: rotate(-6deg); }
   .etape h3 { font-size: 30px; }
-  .etape p { margin: 4px 0 0; color: var(--doux); }
+  .etape p { margin: 6px 0 0; color: var(--doux); }
 
   /* ---------- app ---------- */
   .app .bloc { display: grid; gap: 32px; align-items: center; }
+  .app .sous { margin-bottom: 0; }
   .points { display: grid; gap: 16px; margin: 24px 0 8px; }
   .points b { display: block; font-size: 17px; }
   .points span { color: var(--doux); }
@@ -128,18 +164,31 @@
   .tel img { display: block; width: 100%; height: auto; border-radius: 31px; }
 
   /* ---------- Félix ---------- */
-  .felix .bloc { display: grid; gap: 28px; }
+  .felix .duo { display: grid; gap: 28px; }
+  .felix .duo p { margin: 0 0 12px; }
+  .felix .duo .accroche { font-weight: 700; font-size: 17px; }
+  .felix h2.t { margin-bottom: 12px; }
   .photo { aspect-ratio: 4 / 5; border-radius: 16px; display: grid; place-items: center; text-align: center; color: var(--doux); font-weight: 600; font-size: 14px;
     background: repeating-linear-gradient(135deg, var(--carte) 0 14px, color-mix(in srgb, var(--carte) 70%, var(--fond)) 14px 28px); border: 1px solid var(--trait); }
   [data-da="gymnase"] .photo { border-radius: 8px; }
-  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0; }
-  .chiffres b { display: block; font: 900 40px/1 Archivo; font-stretch: 62%; color: var(--acc); }
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+  .chiffres b { display: block; font: 900 clamp(21px, 5.6vw, 40px)/1 Archivo; font-stretch: 62%; word-spacing: .12em; color: var(--acc); }
   [data-da="gymnase"] .chiffres b { font: 400 34px/1.1 "Permanent Marker"; }
   .chiffres span { font-size: 13.5px; color: var(--doux); }
-  blockquote { margin: 0 0 22px; padding: 20px 22px; background: var(--carte); border-radius: 14px; border-left: 5px solid var(--acc); font-size: 17px; }
-  blockquote footer { margin-top: 10px; font-size: 14px; font-weight: 700; }
+  /* Parcours : deux cartes (terrain, formation), des lignes courtes plutôt qu'un CV. */
+  .parcours { display: grid; gap: 18px; margin-top: 32px; }
+  .parcours > div { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; }
+  [data-da="gymnase"] .parcours > div { border: 2px solid var(--acc2); border-radius: 8px; }
+  .parcours h3 { font-size: 26px; margin-bottom: 6px; }
+  .parcours .ligne { padding: 10px 0; border-bottom: 1px solid var(--trait); }
+  .parcours .ligne:last-child { border-bottom: 0; padding-bottom: 0; }
+  .parcours .ligne b { display: block; }
+  .parcours .ligne span { color: var(--doux); font-size: 15px; }
 
   /* ---------- FAQ ---------- */
+  .faq { padding-bottom: 44px; }
+  .faq .question { color: var(--doux); margin: 14px 0 0; }
+  .faq .ecris { display: inline-block; margin: 6px 0 20px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
   details { border-bottom: 1px solid var(--trait); }
   summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative; font-weight: 800; font-size: 17px; }
   summary::-webkit-details-marker { display: none; }
@@ -148,7 +197,7 @@
   details p { margin: 0 0 18px; color: var(--doux); max-width: 680px; }
 
   /* ---------- contact ---------- */
-  .contact { background: var(--acc2); color: var(--sur-acc2); }
+  .contact { background: var(--acc2); color: var(--sur-acc2); padding: 48px 0; }
   [data-da="gymnase"] .contact { background: var(--encre); color: var(--fond); }
   .contact .bloc { display: grid; gap: 28px; }
   .contact h2.t { color: inherit !important; }
@@ -170,15 +219,20 @@
 
   /* ---------- ordinateur ---------- */
   @media (min-width: 900px) {
-    section { padding: 88px 0; }
+    section { padding: 44px 0; }
     nav .lien { display: inline; }
-    .hero { padding-top: 56px; }
-    .hero .bloc { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 56px; }
+    .hero { padding: 40px 0 28px; }
+    .hero .bloc { grid-template-columns: 1fr 320px; align-items: center; gap: 56px; }
+    .objectifs { grid-template-columns: repeat(3, 1fr); }
     .formules { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-    .etapes { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .saison { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; padding: 32px; }
+    .etapes { grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .etape { grid-template-columns: 1fr; }
-    .app .bloc { grid-template-columns: 1.1fr .9fr; }
-    .felix .bloc { grid-template-columns: .8fr 1.2fr; align-items: center; gap: 56px; }
+    .app .bloc { grid-template-columns: 1fr 280px; gap: 48px; }
+    .points { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+    .felix .duo { grid-template-columns: .8fr 1.2fr; align-items: start; gap: 56px; }
+    .parcours { grid-template-columns: 1.4fr 1fr; }
+    .contact { padding: 64px 0; }
     .contact .bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
     .faq .bloc { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
   }
@@ -190,10 +244,11 @@
   <div class="bloc">
     <a class="logo" href="#"><b>FLX</b><span>Training</span></a>
     <nav>
-      <a class="lien" href="#formules">Les Formules</a>
+      <a class="lien" href="#methode">Ma méthode</a>
+      <a class="lien" href="#app">L'app</a>
       <a class="lien" href="#felix">Qui suis-je ?</a>
       <a class="lien" href="#faq">FAQ</a>
-      <a class="btn" href="#contact">Écris-moi</a>
+      <a class="btn" href="#formules">Les formules</a>
     </nav>
   </div>
 </header>
@@ -202,15 +257,27 @@
   <section class="hero">
     <div class="bloc">
       <div>
-        <div class="kicker">Performance &amp; Réathlétisation personnalisée</div>
+        <div class="kicker">Performance · Réathlétisation · Remise en forme</div>
         <h1 class="t titre-hero">mon <span class="gros">Coaching</span><br>au service<br>de tes <span class="gros">objectifs</span></h1>
         <p class="sous" style="margin-top:18px">Tu veux aller plus loin dans tes performances sportives ? Tu sors d'une blessure avec l'objectif de revenir à ton meilleur niveau ? Tu souhaites reprendre une activité physique à ton rythme après une pause ?<br>Tu es au bon endroit.</p>
         <div class="actions">
-          <a class="btn" href="#formules">Les formules</a>
-          <a class="btn secondaire" href="#contact" style="text-align:center">Une question ?<br>Écris-moi</a>
+          <a class="btn" href="#formules">Découvrir les formules</a>
+          <a class="btn secondaire" href="#methode">Voir ma méthode</a>
         </div>
       </div>
       <div class="visuel" id="visuel"></div>
+    </div>
+  </section>
+
+  <section id="objectifs">
+    <div class="bloc">
+      <h2 class="t">Quel est ton objectif ?</h2>
+      <p class="sous">Je m'adresse à tous les niveaux de pratique, avec la même exigence de préparateur physique.</p>
+      <div class="objectifs">
+        <div class="objectif"><h3 class="t">Performance sportive</h3><p>Développer ta force, ta puissance, ton explosivité, ta vitesse et ton endurance.</p></div>
+        <div class="objectif"><h3 class="t">Réathlétisation</h3><p>Un accompagnement progressif vers la reprise sportive après une blessure, en complément du suivi de ton kiné.</p></div>
+        <div class="objectif"><h3 class="t">Remise en forme</h3><p>Reprendre une activité physique, te renforcer et améliorer tes capacités physiques.</p></div>
+      </div>
     </div>
   </section>
 
@@ -220,58 +287,110 @@
       <p class="sous">Sans engagement, tu changes quand tu veux.</p>
       <div class="formules">
         <div class="offre">
-          <span class="num">01</span><span class="note">pour démarrer</span>
-          <h3 class="t">Autonome</h3>
-          <p class="pourqui">Tu veux un plan sérieux pour devenir un vrai athlète.</p>
-          <p class="phrase">Un programme solide, facile à suivre et propre à ta pratique sportive.</p>
-          <div class="prix">19 € <small>/ mois</small></div>
-          <ul><li>Ton programme selon ton sport, dans l'app</li><li>La vidéo de chaque exercice</li><li>Le suivi de ta charge et de ta fatigue</li></ul>
-          <a class="btn" href="#contact" data-formule="Autonome">Je lance ma prépa</a>
+          <span class="num" aria-hidden="true">01</span><span class="note">pour démarrer</span>
+          <h3 class="t">Autonomie</h3>
+          <p class="phrase">Progresse à ton rythme avec une programmation structurée et les outils d'un préparateur physique.</p>
+          <div class="prix"><span>30</span><span class="devise">€</span><small>/ mois</small></div>
+          <ul class="coches">
+            <li>Un programme selon ta discipline ou ton objectif</li>
+            <li>Une progression planifiée</li>
+            <li>L'accès à l'application FLX Training</li>
+            <li>Les vidéos et les consignes de chaque exercice</li>
+            <li>L'historique et le suivi de tes performances</li>
+            <li>Le suivi de ta charge d'entraînement et l'estimation de ta fatigue musculaire</li>
+          </ul>
+          <p class="precision">Tu t'entraînes en autonomie, sans accompagnement individuel hebdomadaire.</p>
+          <div class="pied-offre"><a class="btn" href="#contact" data-formule="Autonomie">Je choisis Autonomie</a></div>
         </div>
         <div class="offre top">
-          <span class="ruban">Le plus choisi</span><span class="num">02</span><span class="note">le + complet ✓</span>
-          <h3 class="t">Sur-mesure</h3>
-          <p class="pourqui">Tu as un objectif précis : une saison, un retour de blessure, une perf.</p>
-          <p class="phrase">Ton programme, construit et ajusté pour toi.</p>
-          <div class="prix">70 € <small>/ mois</small></div>
-          <ul><li>Tout l'Autonome</li><li>Un bilan de départ</li><li>Un programme 100 % personnalisé, ajusté chaque semaine</li><li>Des échanges directs avec moi</li></ul>
-          <a class="btn" href="#contact" data-formule="Sur-mesure">Je veux mon programme</a>
+          <span class="ruban">Le cœur de mon travail</span><span class="num" aria-hidden="true">02</span><span class="note">le + complet ✓</span>
+          <h3 class="t">Suivi personnalisé</h3>
+          <p class="phrase">Tes objectifs, tes contraintes, ton programme. Un véritable accompagnement individuel qui évolue avec toi.</p>
+          <div class="prix"><span>70</span><span class="devise">€</span><small>/ mois</small></div>
+          <ul class="coches">
+            <li>Tout le contenu de la formule Autonomie</li>
+            <li>Un premier appel ensemble pour faire le bilan de ta situation, de tes objectifs et de tes besoins</li>
+            <li>Un programme entièrement personnalisé</li>
+            <li>Une programmation adaptée à ton niveau, ton matériel et tes disponibilités</li>
+            <li>Des séances ajustées chaque semaine selon tes performances et tes sensations</li>
+            <li>La prise en compte de tes entraînements, de tes compétitions et de ta récupération</li>
+            <li>Une analyse régulière de ta progression</li>
+            <li>Des échanges directs avec moi tout au long de ton accompagnement</li>
+          </ul>
+          <div class="pied-offre"><a class="btn" href="#contact" data-formule="Suivi personnalisé">Je veux mon suivi personnalisé</a></div>
         </div>
         <div class="offre">
-          <span class="num">03</span><span class="note">comme un pro</span>
-          <h3 class="t">Coaching en salle</h3>
-          <p class="pourqui">Tu veux être coaché sur le terrain, comme un athlète pro.</p>
-          <p class="phrase">Le suivi d'un athlète pro, séance après séance.</p>
-          <div class="prix">dès 180 € <small>/ mois</small></div>
-          <ul><li>Tout le Sur-mesure</li><li>Des séances en salle avec Félix, en région parisienne</li><li>Un vrai boost pour lancer ton suivi</li></ul>
-          <a class="btn" href="#contact" data-formule="Coaching en salle">Je m'entraîne avec Félix</a>
+          <span class="num" aria-hidden="true">03</span><span class="note">à mes côtés</span>
+          <h3 class="t">Coaching Premium</h3>
+          <p class="phrase">Combine un accompagnement personnalisé à distance et des séances individuelles à mes côtés.</p>
+          <div class="prix"><span>150</span><span class="devise">€</span><small>/ mois</small></div>
+          <ul class="coches">
+            <li>Tout le contenu de la formule Suivi personnalisé</li>
+            <li>Deux séances individuelles d'une heure en présentiel chaque mois</li>
+            <li>Des corrections techniques et un travail spécifique</li>
+            <li>Des évaluations de tes qualités physiques et de ta progression</li>
+          </ul>
+          <p class="precision">Les séances en présentiel se font sur rendez-vous en région parisienne, dans un lieu convenu ensemble. Le reste du programme se fait en autonomie, dans l'application.</p>
+          <div class="pied-offre"><a class="btn" href="#contact" data-formule="Coaching Premium">Je choisis le Coaching Premium</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <!-- Offre de saison : encadré à remplacer au fil de l'année (prépa estivale, reprise de saison…).
+       Changer le titre, la phrase, le prix, la liste, et le nom de l'offre : ici (data-formule) et dans le <select> du formulaire. -->
+  <section id="offre">
     <div class="bloc">
-      <h2 class="t">Comment ça marche ?</h2>
-      <div class="etapes">
-        <div class="etape"><span class="n">1</span><div><h3 class="t">Bilan</h3><p>D'abord, on fait connaissance. Le suivi est adapté à ton projet, ton niveau de forme et tes objectifs.</p></div></div>
-        <div class="etape"><span class="n">2</span><div><h3 class="t">Entraînement</h3><p>Tes séances expliquées directement dans l'app, accessible même sans réseau.</p></div></div>
-        <div class="etape"><span class="n">3</span><div><h3 class="t">Ajustement</h3><p>Pour progresser sans te blesser : tu notes ton ressenti après chaque séance.</p></div></div>
+      <div class="saison">
+        <div>
+          <span class="ruban">Offre de saison</span>
+          <h2 class="t">Préparation hivernale</h2>
+          <p class="sous">Profite de la trêve hivernale pour développer tes qualités physiques et préparer ta reprise sportive.</p>
+          <div class="achat">
+            <div class="prix"><span>60</span><span class="devise">€</span></div>
+            <a class="btn" href="#contact" data-formule="Préparation hivernale">Je prépare ma reprise</a>
+          </div>
+        </div>
+        <ul class="coches">
+          <li>Un premier échange pour définir tes objectifs</li>
+          <li>Un programme personnalisé selon ta discipline et tes disponibilités</li>
+          <li>Un travail de développement et de maintien de tes qualités physiques</li>
+          <li>L'accès à l'application FLX Training</li>
+          <li>Un suivi et des ajustements pendant toute la préparation</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="app">
+  <section id="methode">
+    <div class="bloc">
+      <h2 class="t">Ma méthode</h2>
+      <p class="sous" style="margin-bottom:0">Derrière chaque programme, il y a un vrai travail. Voilà comment je fonctionne.</p>
+      <div class="etapes">
+        <div class="etape"><span class="n">1</span><div><h3 class="t">On échange</h3><p>Un premier appel pour comprendre ton profil, tes objectifs et tes contraintes.</p></div></div>
+        <div class="etape"><span class="n">2</span><div><h3 class="t">Je programme</h3><p>Je construis un programme adapté à tes besoins.</p></div></div>
+        <div class="etape"><span class="n">3</span><div><h3 class="t">Tu t'entraînes</h3><p>Tu retrouves toutes tes séances, expliquées directement dans l'application, accessible même sans réseau.</p></div></div>
+        <div class="etape"><span class="n">4</span><div><h3 class="t">On ajuste</h3><p>Tu notes ton ressenti après chaque séance. J'analyse tes performances et tes retours pour faire évoluer ton programme, et te faire progresser sans te blesser.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="app">
     <div class="bloc">
       <div>
         <h2 class="t">Ton coach dans ta poche</h2>
+        <p class="sous">L'application FLX Training est incluse dans toutes les formules.</p>
         <div class="points">
-          <div><b>Ta séance, pas à pas.</b><span>Séries, charges, temps de récup avec chrono : tu suis, tu coches.</span></div>
-          <div><b>Une vidéo par exercice.</b><span>Pour faire le bon geste, même seul.</span></div>
-          <div><b>Marche sans réseau.</b><span>Les séances et les vidéos sont téléchargées : la salle au sous-sol n'est plus un problème.</span></div>
-          <div><b>Ta fatigue sous contrôle.</b><span>Tu notes chaque séance et chaque match ; l'app calcule ta charge et prévient avant la surcharge.</span></div>
+          <div><b>Tes séances détaillées.</b><span>Séries, répétitions, charges : tu suis ta séance pas à pas et tu coches.</span></div>
+          <div><b>Vidéos et consignes techniques.</b><span>Pour chaque exercice, de quoi faire le bon geste, même seul.</span></div>
+          <div><b>Chrono de récupération.</b><span>Ton temps de repos est décompté entre chaque série.</span></div>
+          <div><b>Historique des charges et des performances.</b><span>Tu retrouves ce que tu as fait la dernière fois sur chaque exercice.</span></div>
+          <div><b>Suivi de ta progression.</b><span>Séance après séance, tu vois le chemin parcouru.</span></div>
+          <div><b>RPE et charge d'entraînement.</b><span>Tu notes ton ressenti après chaque séance et chaque match ; l'app calcule ta charge et prévient avant la surcharge.</span></div>
+          <div><b>Estimation de la fatigue musculaire.</b><span>Muscle par muscle, pour doser tes prochaines séances.</span></div>
+          <div><b>Retours de séance et ajustements.</b><span>Je reçois tes retours après chaque séance et j'ajuste ton programme.</span></div>
         </div>
-        <p class="mention">Pas de compte à créer : Félix t'envoie ton lien, tu l'ajoutes à ton écran d'accueil.</p>
+        <p class="mention">Ça marche aussi sans réseau : séances et vidéos sont téléchargées. Pas de compte à créer : je t'envoie ton lien, tu l'ajoutes à ton écran d'accueil.</p>
       </div>
       <div class="tel"><img src="../img/app-seance.jpg" width="780" height="1688" alt="Écran de séance de l'app FLX Training : High Pull + Clean, séries cochées et chrono de récupération"></div>
     </div>
@@ -279,30 +398,55 @@
 
   <section class="felix" id="felix">
     <div class="bloc">
-      <div class="photo">Photo de Félix<br>en séance</div>
-      <div>
-        <h2 class="t">Qui est Félix ?</h2>
-        <p>Préparateur physique diplômé d'un Master 2 EOPS (entraînement et optimisation de la performance sportive), Félix accompagne des sportifs qui veulent performer, des personnes qui reprennent après une pause et veulent retrouver leur niveau, et celles qui veulent simplement un programme sérieux à suivre. Il intervient aussi en réathlétisation après blessure.</p>
-        <div class="chiffres">
-          <div><b>M2 EOPS</b><span>diplôme de préparation physique</span></div>
-          <div><b>3 ans</b><span>d'accompagnement de sportifs</span></div>
-          <div><b>+10</b><span>athlètes suivis aujourd'hui</span></div>
+      <div class="duo">
+        <div class="photo">Photo de Félix<br>en séance</div>
+        <div>
+          <h2 class="t">Qui suis-je ?</h2>
+          <p class="accroche">Moi, c'est Félix, préparateur physique spécialisé dans l'optimisation de la performance sportive et la réathlétisation.</p>
+          <p>Formé en Master STAPS EOPS et en entraînement sportif, j'ai développé mon expérience auprès de sportifs de différents niveaux, de la formation des jeunes jusqu'aux championnats nationaux, notamment à Tremblay, Rezé, Saint-Mandé et Lagny.</p>
+          <p>Également joueur de handball en Nationale 3, je connais les exigences du terrain, les contraintes d'une saison sportive et la difficulté de concilier entraînement, récupération et vie quotidienne.</p>
+          <p>Mon approche repose sur les connaissances scientifiques, l'expérience du terrain et surtout l'individualisation. Que tu souhaites améliorer tes performances, retrouver ton niveau après une blessure ou simplement reprendre une activité physique, mon objectif est de construire un accompagnement qui te correspond.</p>
+          <p>Avec FLX Training, je veux rendre la préparation physique structurée, personnalisée et accessible à tous.</p>
+          <div class="chiffres">
+            <div><b>Bac +5</b><span>formation en sciences du sport</span></div>
+            <div><b>4 clubs</b><span>expériences d'encadrement sportif</span></div>
+            <div><b>Depuis 2019</b><span>dans l'encadrement sportif</span></div>
+          </div>
+          <a class="btn secondaire" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Suis-moi sur Instagram · @flx.training</a>
         </div>
-        <blockquote>« En début de saison, j'étais remplaçant. Avec le programme de Félix, j'ai gagné en explosivité sur mes démarrages et je tiens le rythme jusqu'à la fin du match. Aujourd'hui je suis titulaire et meilleur buteur de l'équipe. »
-          <footer>Valentin, ailier gauche en N2</footer></blockquote>
-        <a class="btn secondaire" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Suivre Félix sur Instagram · @flx.training</a>
+      </div>
+      <div class="parcours">
+        <div>
+          <h3 class="t">Sur le terrain</h3>
+          <div class="ligne"><b>Lagny Handball</b><span>Préparateur physique en Nationale 2</span></div>
+          <div class="ligne"><b>Tremblay Handball</b><span>Préparateur physique des U18 Championnat de France</span></div>
+          <div class="ligne"><b>Atlantique Rezé Handball</b><span>Préparateur physique des N3 masculins, U20 féminines et U19 masculins</span></div>
+          <div class="ligne"><b>AS Saint-Mandé Handball</b><span>Entraîneur de différentes catégories jeunes, de 2019 à 2024</span></div>
+          <div class="ligne"><b>Et aussi</b><span>Accompagnement individuel de sportifs de différents niveaux · joueur de handball en Nationale 3</span></div>
+        </div>
+        <div>
+          <h3 class="t">Ma formation</h3>
+          <div class="ligne"><b>Master STAPS EOPS</b><span>Entraînement et optimisation de la performance sportive, Université de Nantes</span></div>
+          <div class="ligne"><b>Licence STAPS Entraînement sportif</b></div>
+          <div class="ligne"><b>Licence STAPS Éducation et motricité</b></div>
+          <div class="ligne"><b>Une approche scientifique</b><span>Travaux de recherche universitaires sur le développement de la force, de l'explosivité et de la puissance musculaire</span></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="faq" id="faq">
     <div class="bloc">
-      <h2 class="t">Questions fréquentes</h2>
       <div>
-        <details><summary>Je n'ai pas fait de sport depuis longtemps, c'est pour moi ?</summary><p>Oui. Ici, tout le monde s'entraîne comme un athlète : bilan, programme construit pour toi, suivi de ta charge. On part simplement de ton niveau d'aujourd'hui.</p></details>
-        <details><summary>Je débute, est-ce que c'est trop dur ?</summary><p>Non. Le programme part de ton niveau, avec la vidéo de chaque exercice. Les charges montent quand tu es prêt.</p></details>
-        <details><summary>Je reviens de blessure.</summary><p>C'est justement un des métiers de Félix : la réathlétisation. On commence par un bilan, et on travaille avec ton kiné si tu en as un.</p></details>
-        <details><summary>De quel matériel j'ai besoin ?</summary><p>Tout dépend d'où tu t'entraînes : salle, terrain ou maison. Félix adapte le programme à ce que tu as.</p></details>
+        <h2 class="t">Questions fréquentes</h2>
+        <p class="question">Tu n'as pas trouvé ta réponse ?</p>
+        <a class="ecris" href="#contact">Une question ? Écris-moi</a>
+      </div>
+      <div>
+        <details><summary>Je n'ai pas fait de sport depuis longtemps, c'est pour moi ?</summary><p>Oui. Ici, tout le monde s'entraîne comme un athlète : un programme structuré, une progression planifiée, le suivi de ta charge. On part simplement de ton niveau d'aujourd'hui.</p></details>
+        <details><summary>Je débute, est-ce que c'est trop dur ?</summary><p>Non. Le programme part de ton niveau, avec la vidéo et la consigne de chaque exercice. Les charges montent quand tu es prêt.</p></details>
+        <details><summary>Je reviens de blessure.</summary><p>C'est justement un de mes métiers : la réathlétisation. On commence par un bilan, et je t'accompagne progressivement vers la reprise, en complément du suivi de ton kiné.</p></details>
+        <details><summary>De quel matériel j'ai besoin ?</summary><p>Tout dépend d'où tu t'entraînes : salle, terrain ou maison. J'adapte le programme à ce que tu as.</p></details>
         <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui, sans engagement.</p></details>
       </div>
     </div>
@@ -313,23 +457,23 @@
       <div>
         <h2 class="t">Prêt à t'y mettre ?</h2>
         <p class="sous">Dis-moi ton sport et ton objectif, je te réponds sous 48 h. Le message part sur WhatsApp, déjà écrit : tu n'as plus qu'à l'envoyer.</p>
-        <div class="autres"><a href="https://ig.me/m/flx.training" target="_blank" rel="noopener">Ou écris sur Instagram</a></div>
+        <div class="autres"><a href="https://ig.me/m/flx.training" target="_blank" rel="noopener">Ou écris-moi sur Instagram</a></div>
       </div>
       <form id="form">
         <label>Prénom<input name="prenom" autocomplete="given-name" placeholder="Valentin"></label>
         <label>Ton sport &amp; ton niveau<input name="sport" placeholder="handball, N2 · ou « aucun pour l'instant »"></label>
-        <label>Ton objectif<select name="objectif"><option>Performance</option><option>Réathlétisation</option><option>Remise en condition</option><option>Autre</option></select></label>
-        <label>Formule<select name="formule"><option>Je ne sais pas encore</option><option>Autonome</option><option>Sur-mesure</option><option>Coaching en salle</option></select></label>
+        <label>Ton objectif<select name="objectif"><option>Performance sportive</option><option>Réathlétisation</option><option>Remise en forme</option><option>Autre</option></select></label>
+        <label>Formule<select name="formule"><option>Je ne sais pas encore</option><option>Autonomie</option><option>Suivi personnalisé</option><option>Coaching Premium</option><option>Préparation hivernale</option></select></label>
         <div class="apercu" id="apercu"></div>
         <button class="btn plein" type="submit">
           <svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-          Envoyer à Félix sur WhatsApp</button>
+          Envoyer sur WhatsApp</button>
       </form>
     </div>
   </section>
 </main>
 
-<footer class="pied"><div class="bloc"><span>FLX Training · Préparation physique · Région parisienne</span><a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener" aria-label="Instagram de Félix : @flx.training"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@flx.training</a></div></footer>
+<footer class="pied"><div class="bloc"><span>FLX Training · Préparation physique · Région parisienne</span><a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener" aria-label="Mon Instagram : @flx.training"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@flx.training</a></div></footer>
 
 <script>
 const WHATSAPP = "33783303917";
@@ -381,7 +525,7 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
 });
-// Un bouton de formule présélectionne sa formule dans le formulaire.
+// Un bouton de formule (ou de l'offre de saison) présélectionne son offre dans le formulaire.
 document.querySelectorAll("[data-formule]").forEach((a) => a.addEventListener("click", () => { form.formule.value = a.dataset.formule; majApercu(); }));
 majApercu();
 </script>

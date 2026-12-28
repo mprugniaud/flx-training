@@ -198,7 +198,8 @@
   .logo-club { position: absolute; top: 12px; right: 14px; width: 52px; height: 52px; border-radius: 50%; background: #fff; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
   .couloir:first-child { border-top: 0; }
   .couloir .n { display: block; font: 900 20px/1 Archivo; font-stretch: 62%; opacity: .85; }
-  .couloir h3 { font-size: 34px; margin: 10px 0 10px; }
+  /* Le titre passe SOUS le logo (52 px, en haut à droite) : un nom long (« Tremblay -18 ») glissait dessous. */
+  .couloir h3 { font-size: 34px; margin: 32px 0 10px; }
   .couloir b { display: block; font-size: 15px; margin-bottom: 2px; }
   .couloir span { display: block; font-size: 14.5px; line-height: 1.45; }
   .aussi { margin: 14px 0 0; color: var(--doux); font-size: 15px; }

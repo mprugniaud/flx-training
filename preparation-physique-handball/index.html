@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation physique handball : postes, saison, semaine type</title>
+<meta name="description" content="Préparation physique handball : quoi travailler selon ton poste, une semaine type avec match et deux exemples de séances, par Félix, préparateur physique et ancien joueur de N3.">
+<link rel="canonical" href="https://flx-training.com/preparation-physique-handball/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FLX Training">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://flx-training.com/preparation-physique-handball/">
+<meta property="og:title" content="Préparation physique handball : postes, saison, semaine type">
+<meta property="og:description" content="Préparation physique handball : quoi travailler selon ton poste, une semaine type avec match et deux exemples de séances, par Félix, préparateur physique et ancien joueur de N3.">
+<meta property="og:image" content="https://flx-training.com/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FLX Training, préparation physique">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/img/favicon-couloirs-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Permanent+Marker&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Maquette de la landing FLX Training, deux directions artistiques sur le même texte :
+   *   - « couloirs » : piste d'athlé, ocre + bleu nuit, titres condensés (direction retenue) ;
+   *   - « gymnase »  : sol de gymnase (parquet vertical + arcs), titres au marqueur.
+   * Le texte vient du document de wording (25/10/2026), revu d'après les retours de Félix
+   * (mails des 20 et 21/12/2026 : forme, puis offres, méthode, parcours, ordre des sections).
+   * Ce fichier est la SOURCE : la direction est fixée par <body data-da>, et
+   * tools/build_landing.py en tire site/couloirs/ et site/gymnase/.
+   */
+  :root, [data-da="couloirs"] {
+    --fond: #f4efe7; --encre: #17213a; --doux: #5b6275; --carte: #fff; --trait: rgba(23,33,58,.14);
+    --acc: #c4462c; --sur-acc: #fff; --acc2: #17213a; --sur-acc2: #f4efe7; --hl: #c4462c;
+    --titre: 900 1em/0.92 Archivo, sans-serif;
+  }
+  [data-da="gymnase"] {
+    --fond: #ead9bb; --encre: #1d1a16; --doux: #5e5446; --carte: #f6ecd9; --trait: rgba(29,26,22,.18);
+    --acc: #d0402c; --sur-acc: #fff; --acc2: #2b59c3; --sur-acc2: #fff; --hl: #e8b923;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 16px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .bloc { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  /* Sections resserrées (retour de Félix : navigation plus fluide). L'en-tête est collant : on décale les ancres. */
+  section { padding: 32px 0; }
+  section[id] { scroll-margin-top: 62px; }
+
+  /* ---------- typo des titres, selon la direction ---------- */
+  .t { margin: 0; letter-spacing: -.01em; }
+  /* Police condensée : sans espace en plus, les mots des titres paraissent collés (retour de Félix). */
+  [data-da="couloirs"] .t { font-family: Archivo; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .95; letter-spacing: .01em; word-spacing: .16em; }
+  [data-da="gymnase"] .t { font-family: "Permanent Marker", cursive; font-weight: 400; line-height: 1.05; }
+  [data-da="gymnase"] h1.t { transform: rotate(-2deg); transform-origin: left; }
+  h1.t { font-size: clamp(44px, 9vw, 84px); }
+  h1.titre-hero { font-size: clamp(36px, 8vw, 64px); }
+  [data-da="couloirs"] h1.titre-hero { line-height: .92; }
+  h1.titre-hero .gros { font-size: 1.45em; }
+  h2.t { font-size: clamp(28px, 6vw, 52px); overflow-wrap: break-word; margin-bottom: 8px; }
+  [data-da="couloirs"] h1.t, [data-da="couloirs"] h2.t { color: var(--acc); }
+  .surligne { background: linear-gradient(transparent 60%, var(--hl) 60% 88%, transparent 88%); }
+  [data-da="couloirs"] .surligne { background: none; }
+  .sous { color: var(--doux); max-width: 620px; margin: 0 0 24px; font-size: 17px; }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; color: var(--acc2); }
+  .main { font-family: "Caveat Brush", cursive; color: var(--acc); }
+  [data-da="couloirs"] .main { display: none; }
+  .seulement-gymnase { display: none; } [data-da="gymnase"] .seulement-gymnase { display: block; }
+  .seulement-couloirs { display: none; } [data-da="couloirs"] .seulement-couloirs { display: block; }
+
+  /* ---------- boutons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 22px; border-radius: 12px; border: 0;
+    background: var(--acc); color: var(--sur-acc); font: 800 16px Archivo, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
+  .btn.secondaire { background: transparent; color: var(--encre); padding-left: 4px; padding-right: 4px; text-decoration: underline; text-underline-offset: 4px; line-height: 1.6; }
+  .btn.plein { width: 100%; }
+  [data-da="gymnase"] .btn { border-radius: 6px; }
+  .wa { width: 20px; height: 20px; flex: none; }
+  .ruban { display: inline-block; font: 800 11px Archivo; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--acc2); color: var(--sur-acc2); }
+  /* Listes à coches (formules, offre de saison). */
+  .coches { list-style: none; padding: 0; margin: 0; }
+  .coches li { padding: 5px 0 5px 24px; position: relative; font-size: 15px; }
+  .coches li::before { content: "✓"; position: absolute; left: 0; font-weight: 900; color: var(--acc); }
+  /* Prix : le montant, le symbole et « / mois » sont trois morceaux espacés (retour de Félix). */
+  .prix { display: flex; align-items: baseline; gap: 10px; font: 900 46px/1 Archivo; }
+  [data-da="couloirs"] .prix { font-stretch: 62%; font-size: 56px; }
+  .prix .devise { font-size: .6em; }
+  .prix small { font-size: 15px; font-weight: 600; opacity: .75; font-stretch: 100%; }
+
+  /* ---------- en-tête ---------- */
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--fond) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
+  header .bloc { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { text-decoration: none; display: flex; align-items: baseline; gap: 6px; }
+  [data-da="couloirs"] .logo b { font: 900 30px Archivo; font-stretch: 62%; color: var(--acc); }
+  [data-da="couloirs"] .logo span { font: 800 11px Archivo; letter-spacing: .3em; text-transform: uppercase; background: var(--acc2); color: var(--sur-acc2); padding: 2px 6px; transform: translateY(-4px); }
+  [data-da="gymnase"] .logo { transform: rotate(-3deg); }
+  [data-da="gymnase"] .logo b { font: 400 26px "Permanent Marker"; }
+  [data-da="gymnase"] .logo span { font: 400 15px "Permanent Marker"; color: var(--acc); }
+  nav { display: flex; gap: 22px; align-items: center; font-weight: 600; font-size: 15px; }
+  nav a { text-decoration: none; }
+  nav .lien { display: none; }
+  nav .btn { padding: 9px 14px; font-size: 14px; }
+
+  /* ---------- héros ---------- */
+  .hero { padding: 28px 0 20px; }
+  .hero .bloc { display: grid; gap: 28px; }
+  /* Visuel réduit pour arriver plus vite aux informations (retour de Félix). */
+  .visuel { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 316 / 214; width: 100%; max-width: 320px; margin: 0 auto; }
+  [data-da="gymnase"] .visuel { border-radius: 8px; }
+  .visuel svg { display: block; width: 100%; height: 100%; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+
+  /* ---------- objectifs ---------- */
+  .objectifs { display: grid; gap: 18px; }
+  .objectif { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 20px 22px; }
+  [data-da="gymnase"] .objectif { border: 2px solid var(--acc2); border-radius: 8px; }
+  .objectif h3 { font-size: 28px; margin-bottom: 6px; }
+  .objectif p { margin: 0; color: var(--doux); }
+
+  /* ---------- formules ---------- */
+  .formules { display: grid; gap: 18px; margin-top: 28px; }
+  .offre { position: relative; background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 24px 22px; display: flex; flex-direction: column; }
+  [data-da="gymnase"] .offre { border: 2px solid var(--acc2); border-radius: 8px; }
+  [data-da="gymnase"] .offre:nth-child(3) { border-style: dashed; border-color: var(--hl); }
+  .offre.top { background: var(--acc); color: var(--sur-acc); border: 0; box-shadow: 0 24px 40px -24px rgba(23,33,58,.55); }
+  .offre.top .precision { color: inherit; opacity: .85; }
+  .offre .ruban { position: absolute; top: -12px; left: 22px; }
+  [data-da="gymnase"] .offre .ruban { background: var(--hl); color: var(--encre); }
+  /* Numéros plus lisibles (retour de Félix) : teinte d'accent au lieu d'un gris à 12 %. */
+  .offre .num { position: absolute; right: 18px; top: 8px; font: 900 56px Archivo; font-stretch: 62%; color: var(--acc); opacity: .5; }
+  .offre.top .num { color: var(--sur-acc); opacity: .55; }
+  [data-da="gymnase"] .offre .num { display: none; }
+  .offre .note { position: absolute; right: 14px; top: -16px; padding: 0 6px; background: var(--fond); font: 22px/1.2 "Caveat Brush"; color: var(--acc); transform: rotate(-4deg); }
+  [data-da="couloirs"] .offre .note { display: none; }
+  [data-da="gymnase"] .offre.top .note { display: none; } /* le ruban occupe déjà le haut de la carte */
+  .offre h3 { font-size: 26px; margin-bottom: 10px; }
+  [data-da="couloirs"] .offre h3 { padding-right: 62px; } /* place du numéro */
+  .offre .phrase { font-weight: 700; margin: 0 0 16px; }
+  .offre .coches { margin: 16px 0 14px; }
+  .offre.top .coches li::before { color: var(--sur-acc); }
+  .offre .precision { font-size: 14px; color: var(--doux); margin: 0 0 8px; }
+  .offre .btn { width: 100%; }
+  /* Le bouton reste en bas de la carte, quelle que soit la longueur de la liste. */
+  .offre .pied-offre { margin-top: auto; padding-top: 14px; }
+  .offre.top .btn { background: var(--sur-acc); color: var(--acc); }
+  .mention { font-size: 14px; color: var(--doux); margin-top: 16px; }
+
+  /* ---------- offre de saison (encadré à changer au fil de l'année) ---------- */
+  .saison { background: var(--acc2); color: var(--sur-acc2); border-radius: 16px; padding: 28px 22px; display: grid; gap: 24px; }
+  [data-da="gymnase"] .saison { border-radius: 8px; }
+  .saison .ruban { background: var(--acc); color: var(--sur-acc); }
+  .saison h2.t { color: inherit !important; font-size: clamp(28px, 5.4vw, 46px); margin: 12px 0 10px; }
+  .saison .sous { color: inherit; opacity: .9; margin-bottom: 18px; }
+  .saison .achat { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .saison .coches li { padding-top: 6px; padding-bottom: 6px; }
+  .saison .coches li::before { color: inherit; }
+
+  /* ---------- étapes ---------- */
+  .etapes { display: grid; gap: 14px; margin-top: 24px; counter-reset: e; }
+  .etape { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; align-content: start; }
+  .etape .n { font: 900 54px/1 Archivo; font-stretch: 62%; color: var(--acc); }
+  [data-da="couloirs"] .etape .n { background: var(--carte); border: 2px solid var(--encre); border-radius: 6px; text-align: center; padding: 6px 0 2px; font-size: 40px; color: var(--encre); }
+  [data-da="gymnase"] .etape .n { font: 400 48px/1 "Permanent Marker"; transform: rotate(-6deg); }
+  .etape h3 { font-size: 30px; }
+  .etape p { margin: 6px 0 0; color: var(--doux); }
+
+  /* ---------- app ---------- */
+  .app .bloc { display: grid; gap: 32px; align-items: center; }
+  .app .sous { margin-bottom: 0; }
+  /* Fonctions de l'app : des tuiles avec icône (la liste de texte sur deux colonnes était plate). */
+  .points { display: grid; gap: 10px; margin: 22px 0 16px; }
+  .point { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 14px 16px; }
+  [data-da="gymnase"] .point { border-radius: 8px; }
+  .point .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--carte)); }
+  .point svg { width: 22px; height: 22px; }
+  .point b { display: block; font-size: 16px; line-height: 1.3; }
+  .point div span { display: block; margin-top: 2px; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+  .tel { width: 280px; margin: 0 auto; border-radius: 40px; background: #0d0f14; padding: 10px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+  .tel img { display: block; width: 100%; height: auto; border-radius: 31px; }
+  .tel-bloc { width: 280px; margin: 0 auto; }
+  /* « Sans réseau » : une étiquette accrochée sous la capture, à cheval sur le bord du téléphone. */
+  .hors-ligne { position: relative; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; margin: -22px auto 0; padding: 9px 16px 9px 12px; border-radius: 14px; background: var(--acc2); color: var(--sur-acc2); font-size: 13px; line-height: 1.3; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+  .hors-ligne svg { width: 22px; height: 22px; flex: none; }
+  .hors-ligne b { display: block; font-size: 14.5px; }
+
+  /* ---------- Félix ---------- */
+  .felix .duo { display: grid; gap: 28px; }
+  .felix .duo p { margin: 0 0 12px; }
+  .portrait { display: grid; gap: 14px; justify-items: center; }
+  .portrait .photo { width: 100%; }
+  .felix .duo .accroche { font-weight: 700; font-size: 17px; }
+  .felix h2.t { margin-bottom: 12px; }
+  .photo { aspect-ratio: 4 / 5; border-radius: 16px; display: grid; place-items: center; text-align: center; color: var(--doux); font-weight: 600; font-size: 14px;
+    background: repeating-linear-gradient(135deg, var(--carte) 0 14px, color-mix(in srgb, var(--carte) 70%, var(--fond)) 14px 28px); border: 1px solid var(--trait); }
+  [data-da="gymnase"] .photo { border-radius: 8px; }
+  img.photo { height: auto; object-fit: cover; object-position: 50% 30%; background: var(--carte); }
+  .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; }
+  .chiffres b { display: block; font: 900 clamp(21px, 5.6vw, 40px)/1 Archivo; font-stretch: 62%; word-spacing: .12em; color: var(--acc); }
+  [data-da="gymnase"] .chiffres b { font: 400 34px/1.1 "Permanent Marker"; }
+  .chiffres span { font-size: 13.5px; color: var(--doux); }
+  /* Parcours : une piste d'athlé, un couloir par club (mêmes lignes blanches que le visuel d'accueil) ;
+     la formation en trois colonnes sans carte. Les versions « cartes » faisaient CV. */
+  .parcours { margin-top: 36px; }
+  .parcours .kicker { margin-bottom: 14px; }
+  .piste { display: grid; background: var(--acc); color: var(--sur-acc); border-radius: 16px; overflow: hidden; }
+  [data-da="gymnase"] .piste { border-radius: 8px; }
+  .couloir { position: relative; padding: 16px 20px 20px; border-top: 3px solid rgba(255,255,255,.9); }
+  /* Logo du club (accord des clubs obtenu par Félix, 2026-12-25) : pastille blanche ronde en haut à droite du couloir. */
+  .logo-club { position: absolute; top: 12px; right: 14px; width: 52px; height: 52px; border-radius: 50%; background: #fff; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+  .couloir:first-child { border-top: 0; }
+  .couloir .n { display: block; font: 900 20px/1 Archivo; font-stretch: 62%; opacity: .85; }
+  /* Le titre passe SOUS le logo (52 px, en haut à droite) : un nom long (« Tremblay -18 ») glissait dessous. */
+  .couloir h3 { font-size: 34px; margin: 32px 0 10px; }
+  .couloir b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .couloir span { display: block; font-size: 14.5px; line-height: 1.45; }
+  .aussi { margin: 14px 0 0; color: var(--doux); font-size: 15px; }
+  .parcours .formation-titre { margin-top: 30px; }
+  .diplomes { display: grid; gap: 14px; }
+  .diplomes > div { border-top: 2px solid var(--encre); padding-top: 10px; }
+  .diplomes b { display: block; font-size: 17px; }
+  .diplomes span { display: block; color: var(--doux); font-size: 14.5px; line-height: 1.45; }
+
+  /* ---------- FAQ ---------- */
+  .faq { padding-bottom: 44px; }
+  .faq .question { color: var(--doux); margin: 14px 0 0; }
+  .faq .ecris { display: inline-block; margin: 6px 0 20px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+  details { border-bottom: 1px solid var(--trait); }
+  summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative; font-weight: 800; font-size: 17px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 26px; font-weight: 400; color: var(--acc); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 18px; color: var(--doux); max-width: 680px; }
+
+  /* ---------- contact ---------- */
+  .contact { background: var(--acc2); color: var(--sur-acc2); padding: 48px 0; }
+  [data-da="gymnase"] .contact { background: var(--encre); color: var(--fond); }
+  .contact .bloc { display: grid; gap: 28px; }
+  .contact h2.t { color: inherit !important; }
+  .contact .sous { color: inherit; opacity: .8; }
+  form { background: var(--fond); color: var(--encre); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
+  [data-da="gymnase"] form { border-radius: 8px; }
+  label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+  input, select { font: 400 16px Archivo, sans-serif; padding: 13px 14px; border-radius: 10px; border: 1.5px solid var(--trait); background: var(--carte); color: var(--encre); width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--acc); outline-offset: 1px; }
+  .apercu { font-size: 13px; color: var(--doux); background: var(--carte); border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; }
+  .autres { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+  .autres a { font-weight: 700; }
+
+  .ig { width: 20px; height: 20px; flex: none; }
+  .insta { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--encre); text-decoration: none; padding: 8px 14px; border: 1.5px solid var(--trait); border-radius: 99px; }
+  .insta:hover { border-color: var(--acc); color: var(--acc); }
+  footer.pied { padding: 26px 0 32px; font-size: 14px; color: var(--doux); }
+  footer.pied .bloc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+  /* ---------- téléphone : page allégée ----------
+     Retour de Melchior (2026-12-25) : presque 14 écrans de haut sur téléphone, trop chargé. Sous 720 px,
+     ce qui porte la classe « plus » est replié derrière un bouton (.repli > .voir-plus), la formule mise
+     en avant passe en premier, les objectifs perdent leur carte, la piste passe en 2 × 2. Rien ne change au-dessus. */
+  .voir-plus { display: none; }
+  @media (max-width: 719px) {
+    .repli:not(.ouvert) .plus { display: none; }
+    .voir-plus { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+      font: 800 15px Archivo, sans-serif; color: var(--acc); text-decoration: underline; text-underline-offset: 4px; }
+    .voir-plus::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; }
+    .voir-plus[aria-expanded="true"]::after { content: "–"; }
+    .offre.top .voir-plus { color: inherit; }
+    .points .voir-plus { justify-self: start; }
+
+    .objectifs { gap: 0; }
+    .objectif, [data-da="gymnase"] .objectif { background: none; border: 0; border-top: 1px solid var(--trait); border-radius: 0; padding: 14px 0; }
+    .objectif:last-child { padding-bottom: 0; }
+    .objectif h3 { font-size: 24px; }
+
+    /* La formule que Félix met en avant d'abord ; les numéros 01-02-03 n'ont alors plus de sens. */
+    .offre.top { order: -1; }
+    .offre .num { display: none; }
+    [data-da="couloirs"] .offre h3 { padding-right: 0; }
+    .offre .coches { margin-bottom: 4px; }
+    .offre .precision { margin-top: 8px; }
+
+    .portrait .photo { width: min(100%, 220px); }
+    .piste { grid-template-columns: 1fr 1fr; }
+    .couloir { padding: 14px 14px 16px; }
+    .couloir:nth-child(2) { border-top: 0; }
+    .couloir:nth-child(even) { border-left: 3px solid rgba(255,255,255,.9); }
+    .couloir h3 { font-size: 24px; margin: 8px 0; }
+    .logo-club { top: 8px; right: 8px; width: 32px; height: 32px; }
+    .couloir b { font-size: 14px; }
+    .couloir span { font-size: 13.5px; }
+    .diplomes { grid-template-columns: 1fr 1fr; }
+    .diplomes > div:last-child { grid-column: 1 / -1; }
+  }
+
+  /* ---------- ordinateur ---------- */
+  @media (min-width: 900px) {
+    section { padding: 44px 0; }
+    nav .lien { display: inline; }
+    .hero { padding: 40px 0 28px; }
+    .hero .bloc { grid-template-columns: 1fr 320px; align-items: center; gap: 56px; }
+    .objectifs { grid-template-columns: repeat(3, 1fr); }
+    .formules { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    .saison { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; padding: 32px; }
+    .etapes { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .etape { grid-template-columns: 1fr; }
+    .app .bloc { grid-template-columns: 1fr 280px; gap: 48px; }
+    .points { grid-template-columns: 1fr 1fr; }
+    .felix .duo { grid-template-columns: .8fr 1.2fr; align-items: start; gap: 56px; }
+    .piste { grid-template-columns: repeat(4, 1fr); }
+    .couloir { border-top: 0; border-left: 3px solid rgba(255,255,255,.9); }
+    .couloir:first-child { border-left: 0; }
+    .diplomes { grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; }
+    .contact { padding: 64px 0; }
+    .contact .bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
+    .faq .bloc { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
+  }
+  /* ---------- pied de page ----------
+     Un couloir par colonne, sur le crème du site. Commun à l'accueil et à la page handball ;
+     tools/build_landing.py le met à la place de celui de landing.html quand la page handball est en ligne. */
+  footer.pied { padding: 0; border-top: 1px solid var(--trait); background: var(--fond); color: var(--encre); font-size: 15px; }
+  footer.pied .bloc { display: block; }
+  .pied-couloirs { display: grid; grid-template-columns: 1fr 1fr; }
+  .pied-couloirs > div { padding: 26px 0; }
+  .pied-marque { grid-column: 1 / -1; border-bottom: 1px solid var(--trait); }
+  .pied-couloirs > div:last-child { padding-left: 20px; border-left: 1px solid var(--trait); }
+  footer.pied .logo b { font-size: 40px; }
+  footer.pied .logo span { transform: translateY(-8px); }
+  footer.pied a { color: inherit; }
+  .pied-marque p { margin: 8px 0 18px; max-width: 360px; color: var(--doux); }
+  .pied-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer.pied .btn { color: var(--sur-acc); padding: 12px 18px; font-size: 15px; }
+  /* [data-da] : sans lui, la règle des titres ocre de la page l'emporte. */
+  [data-da] footer.pied h2.t { font-size: 22px; margin: 0 0 8px; color: inherit; }
+  footer.pied ul { list-style: none; margin: 0; padding: 0; }
+  footer.pied li a { display: inline-block; padding: 8px 0; text-decoration: none; font-weight: 600; }
+  footer.pied li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pied-bas { border-top: 1px solid var(--trait); padding: 14px 0 20px; font-size: 14px; color: var(--doux); }
+  @media (min-width: 900px) {
+    .pied-couloirs { grid-template-columns: 1.6fr 1fr 1fr; }
+    .pied-couloirs > div { padding: 38px 0 34px; }
+    .pied-marque { grid-column: auto; border-bottom: 0; }
+    .pied-couloirs > div + div { padding-left: 32px; border-left: 1px solid var(--trait); }
+  }
+  /* ---------- article ---------- */
+  .article { padding: 26px 0 48px; }
+  .fil { font-size: 14px; color: var(--doux); margin-bottom: 18px; }
+  .article h1.t { font-size: clamp(40px, 8vw, 72px); max-width: 900px; }
+  .chapo { font-size: 19px; line-height: 1.5; max-width: 720px; margin: 16px 0 20px; }
+  .auteur { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.4; color: var(--doux); }
+  .auteur b { display: block; color: var(--encre); font-size: 16px; }
+  /* Félix en buste, cadré dans sa photo en séance. */
+  .auteur i { width: 56px; height: 56px; flex: none; border-radius: 50%; background: url(/img/felix-seance.jpg) -94px -24px / 157px auto; }
+  .colonnes { margin-top: 28px; }
+  .sommaire { border-top: 2px solid var(--encre); border-bottom: 1px solid var(--trait); padding: 14px 0; }
+  .sommaire b { font-size: 15px; }
+  .sommaire ol { margin: 6px 0 0; padding-left: 22px; font-size: 15.5px; }
+  .sommaire li { padding: 5px 0; }
+  .sommaire a { text-decoration: none; }
+  .sommaire a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .cote .btn { display: none; }
+  .texte { font-size: 17px; line-height: 1.65; }
+  .texte h2.t { font-size: clamp(30px, 6vw, 42px); margin: 48px 0 14px; scroll-margin-top: 82px; }
+  .texte h3 { font: 800 20px/1.3 Archivo, sans-serif; margin: 28px 0 6px; }
+  .texte p { margin: 0 0 16px; }
+  .texte ul { margin: 0 0 16px; padding-left: 22px; }
+  .texte li { margin-bottom: 8px; }
+  .texte li::marker { color: var(--acc); }
+  .tableau { overflow-x: auto; margin: 0 0 16px; }
+  .texte table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+  .texte caption { text-align: left; font-weight: 800; padding: 8px 0; }
+  .texte th { text-align: left; border-bottom: 2px solid var(--encre); padding: 8px 12px 8px 0; font-size: 14px; }
+  .texte td { border-bottom: 1px solid var(--trait); padding: 10px 12px 10px 0; vertical-align: top; }
+  .texte td:first-child { font-weight: 700; }
+  .texte .note { font-size: 15px; color: var(--doux); }
+  .cta { margin: 32px 0; padding: 24px 22px; border-radius: 16px; background: var(--acc2); color: var(--sur-acc2); }
+  .cta strong { display: block; font-size: 21px; line-height: 1.3; margin-bottom: 6px; }
+  .cta p { margin: 0 0 16px; opacity: .9; font-size: 16px; }
+  .cta.clair { background: var(--carte); color: var(--encre); border: 1px solid var(--trait); }
+  .texte details { font-size: 16px; }
+  .bio { display: grid; gap: 20px; margin-top: 48px; padding-top: 26px; border-top: 2px solid var(--encre); }
+  .bio img { width: 100%; max-width: 220px; height: auto; border-radius: 16px; }
+  .bio h2.t { margin-top: 0; }
+  @media (min-width: 900px) {
+    .article { padding: 36px 0 64px; }
+    .colonnes { display: grid; grid-template-columns: minmax(0, 700px) 280px; justify-content: space-between; gap: 56px; margin-top: 40px; }
+    .cote { order: 2; }
+    .collant { position: sticky; top: 86px; }
+    .cote .btn { display: flex; margin-top: 18px; }
+    .texte > h2.t:first-child { margin-top: 0; }
+    .cta { padding: 28px; }
+    .bio { grid-template-columns: 200px 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body data-da="couloirs">
+
+<header>
+  <div class="bloc">
+    <a class="logo" href="/"><b>FLX</b><span>Training</span></a>
+    <nav>
+      <a class="lien" href="/#methode">Ma méthode</a>
+      <a class="lien" href="/#app">L'app</a>
+      <a class="lien" href="/#felix">Qui suis-je ?</a>
+      <a class="lien" href="/#faq">FAQ</a>
+      <a class="btn" href="/#formules">Les formules</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="article">
+    <div class="bloc">
+      <div class="fil"><a href="/">Accueil</a> / Préparation physique handball</div>
+      <h1 class="t">Préparation physique handball&nbsp;: le guide pour tenir toute la saison</h1>
+      <p class="chapo">Quoi travailler selon ton poste, comment placer tes séances autour du match, et à quoi ressemble une bonne séance. Je suis préparateur physique et ancien joueur de Nationale 3 : voici comment je vois les choses.</p>
+      <div class="auteur"><i aria-hidden="true"></i><div><b>Félix Godin</b>Préparateur physique, ancien joueur de handball en Nationale 3 · 31 décembre 2026</div></div>
+
+      <div class="colonnes">
+        <div class="cote">
+          <div class="collant">
+            <div class="sommaire" role="navigation" aria-label="Sommaire">
+              <b>Au sommaire</b>
+              <ol>
+                <li><a href="#pourquoi">Pourquoi le club ne suffit pas toujours</a></li>
+                <li><a href="#qualites">Ce que le handball demande à ton corps</a></li>
+                <li><a href="#postes">Quoi travailler selon ton poste</a></li>
+                <li><a href="#saison">Quoi faire à chaque moment de la saison</a></li>
+                <li><a href="#semaine">Une semaine type avec un match</a></li>
+                <li><a href="#seances">Deux exemples de séances</a></li>
+                <li><a href="#blessures">Épaule, genoux, chevilles</a></li>
+                <li><a href="#erreurs">Les erreurs les plus fréquentes</a></li>
+                <li><a href="#questions">Tes questions</a></li>
+              </ol>
+            </div>
+            <a class="btn" href="https://wa.me/33783303917?text=Salut%20F%C3%A9lix%20%21%20Je%20joue%20au%20handball%2C%20mon%20poste%20et%20mon%20niveau%20%3A%20" target="_blank" rel="noopener">Parler de ma saison à Félix</a>
+          </div>
+        </div>
+
+        <div class="texte">
+          <h2 class="t" id="pourquoi">Pourquoi le club ne suffit pas toujours</h2>
+          <p>Au club, tu as peut-être deux ou trois entraînements par semaine. Il faut y caser la technique, le jeu, la défense et la montée de balle. La préparation physique passe souvent en dernier : quelques tours de terrain, un peu de gainage, et on sort les ballons.</p>
+          <p>Même quand le club a une vraie préparation physique, elle s'adresse au groupe. Elle ne peut pas s'arrêter sur ton épaule qui tire, sur ta détente ou sur ton retour de blessure.</p>
+          <p>Un travail individuel sert à combler cet écart. Le but n'est pas d'en faire plus à tout prix, c'est de faire <b>ce qui te manque, au bon moment</b>, sans arriver fatigué au match.</p>
+
+          <h2 class="t" id="qualites">Ce que le handball demande à ton corps</h2>
+          <p>Un match de hand, c'est une suite d'efforts courts et intenses : un sprint, un duel, un saut, un repli, et on recommence. Tu dois être fort, rapide, et capable de l'être encore à la 55e minute.</p>
+          <h3>La force, c'est la base</h3>
+          <p>Elle te sert à tenir les duels, en attaque comme en défense. Elle sert aussi de socle au reste : difficile de sauter haut ou de freiner vite avec des jambes qui manquent de force. On la développe avec des mouvements simples et bien exécutés : squat, soulevé de terre, fentes, développé, tirage.</p>
+          <h3>La puissance, pour sauter et tirer</h3>
+          <p>Être fort ne suffit pas, il faut l'être vite. On apprend à produire sa force en un instant avec des sauts, des lancers de médecine-ball et des charges plus légères déplacées le plus vite possible.</p>
+          <h3>La vitesse et le freinage</h3>
+          <p>Tout le monde travaille le démarrage. Beaucoup oublient le freinage. Pourtant, fixer un défenseur, c'est d'abord savoir s'arrêter et repartir. C'est aussi là que les genoux et les chevilles sont le plus exposés.</p>
+          <h3>La capacité à répéter</h3>
+          <p>Courir longtemps à allure tranquille aide à récupérer, surtout pendant l'été. Mais ce qui ressemble au match, ce sont des efforts intenses répétés, avec peu de repos. Il faut les deux, dans le bon ordre.</p>
+
+          <h2 class="t" id="postes">Quoi travailler selon ton poste</h2>
+          <p>Un pivot et un ailier ne jouent pas le même match. La base reste commune, mais les priorités changent.</p>
+          <h3>Ailier</h3>
+          <p>Tu vis de tes courses et de tes sauts. Mets l'accent sur la vitesse en montée de balle, la détente et la qualité de tes réceptions, souvent sur un seul pied et en déséquilibre.</p>
+          <h3>Arrière</h3>
+          <p>Tu tires de loin et tu prends des coups. Travaille la puissance du saut et du tir, un tronc solide pour rester stable en l'air, et une épaule capable de supporter tous les tirs d'une saison.</p>
+          <h3>Demi-centre</h3>
+          <p>Tu touches beaucoup de ballons et tu t'arrêtes rarement. Priorité aux changements de rythme et d'appui, et à l'endurance : quand on est cuit, on choisit moins bien.</p>
+          <h3>Pivot</h3>
+          <p>Tu te bats pour chaque centimètre. Il te faut de la force dans les jambes et le tronc, de la résistance au contact, et de quoi te retourner et tirer dans un tout petit espace.</p>
+          <h3>Gardien de but</h3>
+          <p>Tout se joue en une fraction de seconde. Développe l'explosivité de tes appuis, la mobilité de tes hanches et la force de tes adducteurs, pour aller chercher loin sans te faire mal.</p>
+
+          <div class="cta">
+            <strong>Tu veux un programme pensé pour ton poste ?</strong>
+            <p>Dis-moi où tu joues, à quel niveau et ce qui te freine. On en parle, et je te dis comment je peux t'aider.</p>
+            <a class="btn" href="https://wa.me/33783303917?text=Salut%20F%C3%A9lix%20%21%20Je%20joue%20au%20handball%2C%20mon%20poste%20et%20mon%20niveau%20%3A%20" target="_blank" rel="noopener">M'écrire sur WhatsApp</a>
+          </div>
+
+          <h2 class="t" id="saison">Quoi faire à chaque moment de la saison</h2>
+          <h3>L'été, avant la reprise</h3>
+          <p>C'est le moment de construire. Après une vraie coupure, on reprend la force générale, la course et la mobilité, et on monte la charge peu à peu. L'objectif : arriver au premier entraînement prêt à travailler, pas découvrir l'effort ce jour-là.</p>
+          <h3>Pendant la saison</h3>
+          <p>Le terrain passe en premier. On garde des séances plus courtes, pour entretenir la force et l'explosivité gagnées l'été. L'erreur classique est de tout arrêter en septembre : ce qu'on ne travaille plus finit par se perdre.</p>
+          <h3>La trêve</h3>
+          <p>Quelques semaines sans match. On commence par souffler, puis on reprend ce qui a manqué en première partie de saison. C'est une petite préparation, à ne pas laisser filer.</p>
+          <h3>Le retour de blessure</h3>
+          <p>Il se construit par étapes, en complément du suivi de ton kiné : la force, puis la course, les appuis, les sauts et enfin les tirs et le contact. On passe à la suite quand l'étape est maîtrisée, pas parce que le calendrier le dit.</p>
+
+          <h2 class="t" id="semaine">Une semaine type avec un match</h2>
+          <p>Voici un exemple pour un joueur qui a un match le samedi, des entraînements au club et deux créneaux de préparation physique.</p>
+          <div class="tableau"><table>
+            <thead><tr><th>Jour</th><th>Préparation physique</th><th>Pourquoi</th></tr></thead>
+            <tbody>
+              <tr><td>Dimanche</td><td>Repos, marche ou vélo tranquille</td><td>Récupérer du match</td></tr>
+              <tr><td>Lundi</td><td>Mobilité légère, ou repos</td><td>Selon ton temps de jeu et tes sensations</td></tr>
+              <tr><td>Mardi</td><td>Séance de force</td><td>La plus exigeante, loin du match</td></tr>
+              <tr><td>Mercredi</td><td>Rien en plus du club</td><td>Laisser le corps absorber</td></tr>
+              <tr><td>Jeudi</td><td>Séance courte d'explosivité</td><td>Garder du jus sans se fatiguer</td></tr>
+              <tr><td>Vendredi</td><td>Repos</td><td>Arriver frais</td></tr>
+              <tr><td>Samedi</td><td>Match</td><td>C'est pour ça qu'on travaille</td></tr>
+            </tbody>
+          </table></div>
+          <p>Si tu joues le dimanche, décale tout d'un jour. Si tu n'as qu'un créneau, garde la séance de force, en début de semaine, et termine-la par quelques sauts.</p>
+
+          <h2 class="t" id="seances">Deux exemples de séances</h2>
+          <p>Ces séances donnent une idée de la structure. Les charges et les exercices dépendent de ton niveau, de ton passé et de ton matériel. Si tu débutes en musculation, fais-toi montrer les gestes avant de charger.</p>
+          <div class="tableau"><table>
+            <caption>Séance de force, environ une heure</caption>
+            <thead><tr><th>Exercice</th><th>Séries × reps</th><th>À quoi ça sert</th></tr></thead>
+            <tbody>
+              <tr><td>Échauffement</td><td>10 min</td><td>Mobilité des hanches et des épaules, montée en charge</td></tr>
+              <tr><td>Squat</td><td>4 × 5</td><td>Force des jambes</td></tr>
+              <tr><td>Soulevé de terre roumain</td><td>3 × 8</td><td>Ischios, freinage</td></tr>
+              <tr><td>Développé couché</td><td>3 × 6</td><td>Duels, contact</td></tr>
+              <tr><td>Tirage ou tractions</td><td>3 × 8</td><td>Équilibre de l'épaule</td></tr>
+              <tr><td>Gainage latéral</td><td>3 × 30 s par côté</td><td>Stabilité en l'air et au contact</td></tr>
+            </tbody>
+          </table></div>
+          <div class="tableau"><table>
+            <caption>Séance d'explosivité, environ 35 minutes</caption>
+            <thead><tr><th>Exercice</th><th>Séries × reps</th><th>À quoi ça sert</th></tr></thead>
+            <tbody>
+              <tr><td>Échauffement</td><td>10 min</td><td>Course, appuis, élastiques pour l'épaule</td></tr>
+              <tr><td>Sauts sur box</td><td>4 × 3</td><td>Détente</td></tr>
+              <tr><td>Lancers de médecine-ball</td><td>4 × 4 par côté</td><td>Puissance du tir</td></tr>
+              <tr><td>Sprints de 10 m avec freinage</td><td>5 × 1</td><td>Démarrer et s'arrêter</td></tr>
+              <tr><td>Rotations d'épaule à l'élastique</td><td>2 × 15 par bras</td><td>Protéger l'épaule</td></tr>
+            </tbody>
+          </table></div>
+          <p>Sur la deuxième, chaque répétition se fait à fond, avec un vrai repos entre les séries. Si tu ralentis, c'est fini pour aujourd'hui. Tu dois sortir de la salle en forme.</p>
+
+          <div class="cta clair">
+            <strong>Tu veux tes séances, avec tes charges ?</strong>
+            <p>Je construis ton programme selon ton calendrier et ton matériel. Tu le suis dans l'app FLX Training, avec la vidéo et la consigne de chaque exercice. À partir de 30 € par mois, sans engagement.</p>
+            <a class="btn" href="/#formules">Voir les formules</a>
+          </div>
+
+          <h2 class="t" id="blessures">Épaule, genoux, chevilles : réduire le risque</h2>
+          <p>Personne ne peut te promettre une saison sans blessure. On peut en revanche mettre des chances de son côté. Une <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC549653" target="_blank" rel="noopener">étude norvégienne menée chez de jeunes handballeurs</a> conclut qu'un échauffement structuré, avec du travail de réception, d'équilibre et de force, peut prévenir des blessures du genou et de la cheville.</p>
+          <p>Concrètement, dix minutes régulières valent mieux qu'une grosse séance de temps en temps :</p>
+          <ul>
+            <li><b>Pour l'épaule</b> : rotations à l'élastique, tirages, et un volume de tirs qui remonte peu à peu après une coupure.</li>
+            <li><b>Pour les genoux</b> : réceptions de saut contrôlées, genou dans l'axe du pied, et des ischios solides.</li>
+            <li><b>Pour les chevilles</b> : équilibre sur un pied, mollets, petits sauts dans toutes les directions.</li>
+          </ul>
+          <p>Une douleur qui dure ou qui revient n'est pas une affaire de programme : va voir un médecin ou un kiné.</p>
+
+          <h2 class="t" id="erreurs">Les erreurs les plus fréquentes</h2>
+          <ul>
+            <li><b>Faire une grosse séance de jambes la veille du match.</b> Tu le paies le lendemain.</li>
+            <li><b>Copier le programme d'un pro.</b> Il s'entraîne tous les jours, avec un staff autour de lui. Pas toi.</li>
+            <li><b>Tout miser sur le haut du corps.</b> Le tir part des appuis.</li>
+            <li><b>Tout arrêter en saison</b>, puis repartir de zéro chaque été.</li>
+            <li><b>Ne jamais noter ses séances.</b> Sans repère, impossible de savoir si tu progresses ou si tu t'épuises.</li>
+          </ul>
+          <p>Pour ce dernier point, un outil simple existe : après chaque séance, note sa difficulté de 1 à 10 et multiplie par sa durée. En additionnant tout, club et matchs compris, tu vois venir les semaines trop chargées. C'est ce que calcule l'app FLX Training.</p>
+
+          <h2 class="t" id="questions">Tes questions</h2>
+          <details><summary>J'ai déjà la prépa physique du club, c'est utile ?</summary><p>Oui, si les deux vont ensemble. Je pars de ce que tu fais déjà et je complète ce qui te manque, au lieu d'ajouter de la fatigue. Si ton programme de club est déjà très chargé, je te le dirai. Et si tu as un préparateur physique, le mieux est de le tenir au courant.</p></details>
+          <details><summary>Combien de séances par semaine en plus du hand ?</summary><p>En saison, deux séances bien placées sont une bonne base pour beaucoup de joueurs. Une seule, tenue toute l'année, vaut mieux que trois abandonnées en octobre.</p></details>
+          <details><summary>La musculation va me rendre lent ?</summary><p>Non, si elle est bien construite. On cherche une force utile sur le terrain, avec du travail rapide et de la mobilité, pas du volume pour le volume.</p></details>
+          <details><summary>Quand est-ce que je verrai des résultats ?</summary><p>Ça dépend de ton point de départ et de ta régularité. Compte en semaines pour les premières sensations, en mois pour un vrai changement.</p></details>
+          <details><summary>Je n'ai pas accès à une salle, je fais comment ?</summary><p>On peut déjà faire beaucoup avec le poids du corps, un élastique et un terrain. J'adapte le programme à ce que tu as.</p></details>
+          <details><summary>Je ne joue pas en championnat national, c'est pour moi ?</summary><p>Oui. Je m'adresse à tous les niveaux de pratique : le programme part du tien.</p></details>
+          <details><summary>Où ont lieu les séances en présentiel ?</summary><p>Dans tout le Val-de-Marne, sur rendez-vous, dans un lieu qu'on choisit ensemble. Le suivi à distance, lui, marche où que tu joues.</p></details>
+
+          <div class="cta">
+            <strong>On prépare ta saison ?</strong>
+            <p>Tout commence par un appel : ton poste, tes entraînements, ton objectif. Ensuite, tu choisis : en autonomie (30 € par mois), avec un suivi ajusté chaque semaine (70 €), ou avec deux séances par mois à mes côtés dans le Val-de-Marne (150 €). Je te réponds sous 48 h.</p>
+            <a class="btn" href="https://wa.me/33783303917?text=Salut%20F%C3%A9lix%20%21%20Je%20joue%20au%20handball%2C%20mon%20poste%20et%20mon%20niveau%20%3A%20" target="_blank" rel="noopener">Réserver mon appel</a>
+          </div>
+
+          <p class="note">Pour aller plus loin : <a href="https://pubmed.ncbi.nlm.nih.gov/24682948/" target="_blank" rel="noopener">les exigences du handball de haut niveau selon le poste</a> (étude en anglais).</p>
+
+          <div class="bio">
+            <img src="/img/felix-seance.jpg" width="1068" height="1599" loading="lazy" alt="Félix Godin, préparateur physique, explique un exercice à un sportif">
+            <div>
+              <h2 class="t">Qui écrit ?</h2>
+              <p>Moi, c'est Félix, ancien joueur de handball en Nationale 3. J'ai entraîné des jeunes à Saint-Mandé, puis j'ai été préparateur physique à Rezé, à Tremblay et à Lagny, des moins de 18 ans en championnat de France à la Nationale 2. Je suis diplômé d'un Master STAPS en entraînement et optimisation de la performance sportive.</p>
+              <p><a href="/#felix">Voir tout mon parcours</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="pied">
+  <div class="bloc">
+    <div class="pied-couloirs">
+      <div class="pied-marque">
+        <a class="logo" href="/"><b>FLX</b><span>Training</span></a>
+        <p>Un programme et un suivi personnalisés avec Félix, préparateur physique. Réponse sous 48 h.</p>
+        <div class="pied-actions">
+          <a class="btn" href="https://wa.me/33783303917" target="_blank" rel="noopener">M'écrire sur WhatsApp</a>
+          <a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener" aria-label="Mon Instagram : @flx.training"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@flx.training</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="t">M'entraîner</h2>
+        <ul>
+          <li><a href="/#objectifs">Les objectifs</a></li>
+          <li><a href="/#formules">Les formules</a></li>
+          <li><a href="/preparation-physique-handball/">Préparation physique handball</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="t">Découvrir</h2>
+        <ul>
+          <li><a href="/#methode">Ma méthode</a></li>
+          <li><a href="/#app">L'app</a></li>
+          <li><a href="/#felix">Qui suis-je ?</a></li>
+          <li><a href="/#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">FLX Training · Préparation physique · Région parisienne et à distance</div>
+  </div>
+</footer>
+</body>
+</html>

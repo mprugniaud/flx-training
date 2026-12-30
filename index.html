@@ -353,6 +353,33 @@
     .contact .bloc { grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
     .faq .bloc { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; }
   }
+  /* ---------- pied de page ----------
+     Un couloir par colonne, sur le crème du site. Commun à l'accueil et à la page handball ;
+     tools/build_landing.py le met à la place de celui de landing.html quand la page handball est en ligne. */
+  footer.pied { padding: 0; border-top: 1px solid var(--trait); background: var(--fond); color: var(--encre); font-size: 15px; }
+  footer.pied .bloc { display: block; }
+  .pied-couloirs { display: grid; grid-template-columns: 1fr 1fr; }
+  .pied-couloirs > div { padding: 26px 0; }
+  .pied-marque { grid-column: 1 / -1; border-bottom: 1px solid var(--trait); }
+  .pied-couloirs > div:last-child { padding-left: 20px; border-left: 1px solid var(--trait); }
+  footer.pied .logo b { font-size: 40px; }
+  footer.pied .logo span { transform: translateY(-8px); }
+  footer.pied a { color: inherit; }
+  .pied-marque p { margin: 8px 0 18px; max-width: 360px; color: var(--doux); }
+  .pied-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer.pied .btn { color: var(--sur-acc); padding: 12px 18px; font-size: 15px; }
+  /* [data-da] : sans lui, la règle des titres ocre de la page l'emporte. */
+  [data-da] footer.pied h2.t { font-size: 22px; margin: 0 0 8px; color: inherit; }
+  footer.pied ul { list-style: none; margin: 0; padding: 0; }
+  footer.pied li a { display: inline-block; padding: 8px 0; text-decoration: none; font-weight: 600; }
+  footer.pied li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pied-bas { border-top: 1px solid var(--trait); padding: 14px 0 20px; font-size: 14px; color: var(--doux); }
+  @media (min-width: 900px) {
+    .pied-couloirs { grid-template-columns: 1.6fr 1fr 1fr; }
+    .pied-couloirs > div { padding: 38px 0 34px; }
+    .pied-marque { grid-column: auto; border-bottom: 0; }
+    .pied-couloirs > div + div { padding-left: 32px; border-left: 1px solid var(--trait); }
+  }
 </style>
 </head>
 <body data-da="couloirs">
@@ -529,7 +556,7 @@
           <h2 class="t">Qui suis-je ?</h2>
           <p class="accroche">Moi, c'est Félix Godin, préparateur physique spécialisé dans l'optimisation de la performance sportive et la réathlétisation.</p>
           <p>Formé en Master STAPS EOPS et en entraînement sportif, j'ai développé mon expérience auprès de sportifs de différents niveaux, de la formation des jeunes jusqu'aux championnats nationaux, notamment à Tremblay, Rezé, Saint-Mandé et Lagny.</p>
-          <p class="plus">Également joueur de handball en Nationale 3, je connais les exigences du terrain, les contraintes d'une saison sportive et la difficulté de concilier entraînement, récupération et vie quotidienne.</p>
+          <p class="plus">Ancien joueur de handball en Nationale 3, je connais les exigences du terrain, les contraintes d'une saison sportive et la difficulté de concilier entraînement, récupération et vie quotidienne.</p>
           <p class="plus">Mon approche repose sur les connaissances scientifiques, l'expérience du terrain et surtout l'individualisation. Que tu souhaites améliorer tes performances, retrouver ton niveau après une blessure ou simplement reprendre une activité physique, mon objectif est de construire un accompagnement qui te correspond.</p>
           <p class="plus">Avec FLX Training, je veux rendre la préparation physique structurée, personnalisée et accessible à tous.</p>
           <button class="voir-plus" type="button" aria-expanded="false" data-plus="Lire la suite" data-moins="Réduire">Lire la suite</button>
@@ -598,7 +625,38 @@
   </section>
 </main>
 
-<footer class="pied"><div class="bloc"><span>FLX Training · Préparation physique · Région parisienne</span><a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener" aria-label="Mon Instagram : @flx.training"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@flx.training</a></div></footer>
+<footer class="pied">
+  <div class="bloc">
+    <div class="pied-couloirs">
+      <div class="pied-marque">
+        <a class="logo" href="/"><b>FLX</b><span>Training</span></a>
+        <p>Un programme et un suivi personnalisés avec Félix, préparateur physique. Réponse sous 48 h.</p>
+        <div class="pied-actions">
+          <a class="btn" href="https://wa.me/33783303917" target="_blank" rel="noopener">M'écrire sur WhatsApp</a>
+          <a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener" aria-label="Mon Instagram : @flx.training"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@flx.training</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="t">M'entraîner</h2>
+        <ul>
+          <li><a href="/#objectifs">Les objectifs</a></li>
+          <li><a href="/#formules">Les formules</a></li>
+          <li><a href="/preparation-physique-handball/">Préparation physique handball</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="t">Découvrir</h2>
+        <ul>
+          <li><a href="/#methode">Ma méthode</a></li>
+          <li><a href="/#app">L'app</a></li>
+          <li><a href="/#felix">Qui suis-je ?</a></li>
+          <li><a href="/#faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">FLX Training · Préparation physique · Région parisienne et à distance</div>
+  </div>
+</footer>
 
 <script>
 const WHATSAPP = "33783303917";

@@ -183,6 +183,7 @@
   .photo { aspect-ratio: 4 / 5; border-radius: 16px; display: grid; place-items: center; text-align: center; color: var(--doux); font-weight: 600; font-size: 14px;
     background: repeating-linear-gradient(135deg, var(--carte) 0 14px, color-mix(in srgb, var(--carte) 70%, var(--fond)) 14px 28px); border: 1px solid var(--trait); }
   [data-da="gymnase"] .photo { border-radius: 8px; }
+  img.photo { height: auto; object-fit: cover; object-position: 50% 30%; background: var(--carte); }
   .chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; }
   .chiffres b { display: block; font: 900 clamp(21px, 5.6vw, 40px)/1 Archivo; font-stretch: 62%; word-spacing: .12em; color: var(--acc); }
   [data-da="gymnase"] .chiffres b { font: 400 34px/1.1 "Permanent Marker"; }
@@ -471,7 +472,7 @@
     <div class="bloc">
       <div class="duo">
         <div class="portrait">
-          <div class="photo">Photo de Félix<br>en séance</div>
+          <img class="photo" src="img/felix-seance.jpg" width="1068" height="1599" loading="lazy" alt="Félix en séance dans une salle de préparation physique, debout sur une box, en train d'expliquer un exercice à un sportif assis">
           <a class="insta" href="https://www.instagram.com/flx.training/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Suis-moi sur Instagram</a>
         </div>
         <div class="repli">
